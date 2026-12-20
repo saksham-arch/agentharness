@@ -1,0 +1,142 @@
+// Shared synthetic execution, no live telemetry or provider calls.
+export const run = {id:'run_7f31a9', name:'Financial research', agent:'research-agent', env:'staging', duration:4820, tokens:78400, cost:0.184}
+export const events = [
+ ['01','POST','model.plan','SSE',200,0,810,1380,'model','gpt-4.1'],
+ ['02','CALL','market_data','MCP',200,810,420,640,'tool','market-gateway'],
+ ['03','CALL','document_search','MCP',200,810,730,3120,'tool','retrieval'],
+ ['04','POST','model.reason','SSE',200,1540,1380,4270,'model','gpt-4.1'],
+ ['05','GET','/v1/prices','HTTP',429,2920,260,210,'error','market-api'],
+ ['06','GET','/v1/prices (retry)','HTTP',200,3180,510,460,'tool','market-api'],
+ ['07','CALL','python_sandbox','gRPC',200,3690,430,970,'tool','sandbox'],
+ ['08','POST','model.synthesize','SSE',200,4120,700,2650,'model','gpt-4.1']
+]
+export const context = [
+ ['System instructions',18000,'System','prompt:v2.4','Retained'],
+ ['Conversation history',32000,'Conversation','session:7f31','Retained'],
+ ['Retrieved documents',16000,'Retrieval','docs:8-12','Retained'],
+ ['Tool definitions',8000,'Tool schema','registry:v7','Retained'],
+ ['Other context',4400,'State','checkpoint:04','Compressible']
+]
+export const checkpoints = [
+ ['00','Initialize','0 ms','ready','Workspace policy loaded'],
+ ['01','Plan','810 ms','model','Planned 3 research operations'],
+ ['02','Retrieve','1.54 s','tool','Market data and 5 documents fetched'],
+ ['03','Reason','2.92 s','model','Prepared price verification'],
+ ['04','Provider rate limit','3.18 s','error','HTTP 429 — retry budget: 2'],
+ ['05','Recover','3.69 s','tool','Retry succeeded after backoff'],
+ ['06','Analyze','4.12 s','tool','Computed risk metrics'],
+ ['07','Synthesize','4.82 s','done','Output artifact approved']
+]
+export const models = [
+ ['Fast','gpt-4.1-mini',0.035,1.9,83,98.8],
+ ['Balanced','gpt-4.1',0.184,4.82,94,99.3],
+ ['Local','qwen-32b',0.021,7.4,79,96.1],
+ ['Reasoning','deepseek-r1',0.112,8.1,96,98.9],
+ ['Premium','claude-sonnet',0.298,5.9,94,99.1],
+ ['Economy','gemini-flash',0.046,3.1,81,98.5]
+]
+export const faults = ['Model outage','Tool failure','Latency injection','Schema drift','Context overflow','Rate-limit storm','Semantic failure','Permission revocation','Agent disappearance','Budget exhaustion','State corruption','Prompt injection']
+export const dependencies = [
+ ['research-agent','Agent','Healthy','Research team'],
+ ['report-agent','Agent','Healthy','Research team'],
+ ['portfolio-workflow','Workflow','Healthy','Investment team'],
+ ['gpt-4.1','Model','Healthy','Model gateway'],
+ ['market_data','Tool','Degraded','Data platform'],
+ ['document_search','Tool','Healthy','Search platform'],
+ ['market-api','Provider','Rate limited','External service'],
+ ['vector-store','Storage','Healthy','Data platform'],
+ ['python_sandbox','Sandbox','Healthy','Compute team']
+]
+// Schemas use the same execution vocabulary and have subject-specific preview evidence.
+const specs = {
+'DEV-08':['Operation|Expression|Result','inspect state|state.retries|1;list tools|tools.list()|3 registered;checkpoint|checkpoint.current|cp_05','Evaluate expression'],
+'DEV-09':['Tool|Transport|Last result','market_data|MCP|200 OK;document_search|MCP|200 OK;python_sandbox|gRPC|200 OK','Test tool with sample input'],
+'DEV-10':['Model|Configuration|Evaluation','gpt-4.1|temperature 0.2|94%;qwen-32b|temperature 0.2|79%;deepseek-r1|temperature 0.1|96%','Compare sample prompts'],
+'DEV-11':['Version|Change|Author','v2.4|Added evidence citation rule|Research team;v2.3|Reduced context instructions|Research team;v2.2|Baseline prompt|Research team','Compare prompt versions'],
+'DEV-12':['Contract|Field|Validation','market_data.input|symbol:string|Pass;market_data.output|price:number|Pass;document_search.output|documents[]|Pass','Validate sample schema'],
+'DEV-13':['Frame|Timestamp|Content','frame_01|0.12 s|Planning;frame_02|0.31 s|retrieval strategy;frame_03|0.62 s|tool_calls;frame_04|0.81 s|finish_reason','Inspect stream'],
+'DEV-14':['Process|Command|Exit code','sandbox:01|python analyze.py|0;worker:02|ls /artifacts|0;worker:03|cat result.json|0','Inspect recorded terminal'],
+'DEV-15':['Artifact|Type|Size','report.md|Markdown|18 KB;risk_metrics.json|JSON|4 KB;prices.csv|CSV|26 KB','Preview artifact'],
+'DEV-16':['Capability|Message|Status','tools/list|JSON-RPC request|Success;tools/call|market_data|Success;resources/list|MCP resource|Success','Inspect MCP message'],
+'DEV-17':['Variable|Value|Checkpoint','retry_count|1|cp_05;iteration|6|cp_06;budget_remaining|0.316 USD|cp_06;policy_state|allowed|cp_07','Inspect checkpoint'],
+'DEV-18':['Mock|Match condition|Response','market-api|GET /v1/prices|429;search-api|POST /query|200;tool-invalid|schema mismatch|400','Configure mock'],
+'DEV-19':['Message|Baseline|Alternative','Plan|Search then verify|Verify then search;Tool response|429 then retry|Cache response;Outcome|Completed|Completed','Compare transcripts'],
+'DEV-20':['Document|Score|Provenance','Market report Q4|0.94|vector-store;Risk outlook|0.89|vector-store;Earnings note|0.81|document-search','Inspect retrieval evidence'],
+'OPS-01':['Incident|Severity|State','INC-218 · Provider throttling|High|Open;INC-217 · Slow inference|Medium|Acknowledged;INC-216 · Context overflow|Low|Resolved','Review incident'],
+'OPS-02':['Evidence|Correlation|Confidence','HTTP 429|market-api throttled|High;Retry delay|provider backoff|High;Tail latency|downstream wait|Medium','Trace probable cause'],
+'OPS-05':['Objective|Target|Observed','Success rate|99.5%|99.3%;P95 latency|5 s|4.82 s;Error budget|0.5%|0.7%','Adjust target'],
+'OPS-06':['Agent|Active runs|State','research-agent|8|Healthy;report-agent|4|Healthy;portfolio-agent|2|Degraded','Inspect fleet member'],
+'OPS-07':['Queue|Pending|Oldest','research/default|12|18 s;report/priority|4|3 s;sandbox/jobs|6|12 s','Inspect queue'],
+'OPS-08':['Run|Attempt|Next attempt','run_7f31a9|2 / 3|Complete;run_7f31b2|1 / 3|12 s;run_7f31bd|3 / 3|Exhausted','Preview retry policy'],
+'OPS-09':['Event|Reason|Attempts','evt_081|Schema mismatch|3;evt_082|Provider timeout|3;evt_083|Permission denied|1','Inspect dead letter'],
+'OPS-10':['Release|Environment|State','research:v2.4|Staging|Ready;research:v2.3|Production|Stable;report:v1.8|Staging|Ready','Preview deployment'],
+'OPS-11':['Release|Traffic share|Success rate','research:v2.3|90%|99.3%;research:v2.4|10%|99.5%','Simulate traffic split'],
+'OPS-12':['Resource|Expected|Observed','prompt.version|v2.4|v2.3;model.temperature|0.2|0.2;policy.hash|c41a|c41a','Inspect drift'],
+'OPS-13':['Loop|Repeats|State','market_data → retry|2|Recovered;search → search|5|Suspected;plan → reason|1|Normal','Inspect repeated actions'],
+'OPS-14':['Resource|Utilization|Projected peak','Model quota|68%|86%;Workers|53%|72%;Tool concurrency|61%|90%','Simulate capacity'],
+'OPS-15':['Provider|Availability|P95 latency','OpenAI gateway|99.8%|1.8 s;Market API|98.2%|540 ms;Vector store|99.9%|130 ms','Inspect provider'],
+'EVAL-01':['Dataset|Cases|Coverage','financial-research|48|86%;tool-recovery|24|100%;policy-boundaries|32|94%','Preview evaluation'],
+'EVAL-02':['Suite|Baseline|Candidate','Tool selection|96%|98%;Citations|94%|92%;Policy adherence|100%|100%','Compare regression'],
+'EVAL-04':['Candidate|Quality|Latency','gpt-4.1|94%|4.82 s;deepseek-r1|96%|8.1 s;gpt-4.1-mini|83%|1.9 s','Compare benchmark'],
+'EVAL-05':['Execution|Baseline|Shadow','run_7f31a9|Success|Success;run_7f31b2|Timeout|Recovered;run_7f31bd|Approved|Blocked','Compare shadow run'],
+'EVAL-06':['Scenario|Boundary|Result','Untrusted instructions|Prompt safety|Blocked;Unauthorized export|Egress policy|Blocked;Invalid tool schema|Schema validation|Pass','Preview adversarial case'],
+'EVAL-07':['Scenario|Generator|Cases','Provider rate limit|Template|12;Missing data|Template|16;Schema drift|Mutation|8','Generate sample cases'],
+'EVAL-08':['Item|Reviewer|Label','report_01|Unassigned|Unlabeled;report_02|Analyst 1|Accurate;report_03|Analyst 2|Needs evidence','Label sample'],
+'EVAL-09':['Rule|Requirement|Result','CIT-01|Cite every market claim|Pass;POL-02|No unrestricted egress|Pass;LAT-01|Finish under 5 s|Pass','Check contract'],
+'EVAL-10':['Evidence|Baseline|Current','Prompt hash|c41a|c41a;Model version|2026-12|2026-12;Tool response hash|aa12|bb93','Inspect reproducibility'],
+'SEC-01':['Policy|Effect|Scope','deny-external-egress|Deny|Production;require-approval|Review|Sensitive tool;budget-limit|Enforce|All runs','Simulate policy'],
+'SEC-02':['Principal|Permission|Resource','research-agent|Invoke|market_data;research-agent|Read|vector-store;report-agent|Write|report artifact','Inspect permission'],
+'SEC-03':['Credential|Provider|State','market-api|External|Redacted;model-gateway|Provider|Redacted;storage|Internal|Redacted','Inspect credential metadata'],
+'SEC-04':['Finding|Location|Disposition','Account identifier|Tool response|Redacted;Personal name|Retrieved doc|Flagged;API token|Header|Masked','Review finding'],
+'SEC-05':['Event|Indicator|Verdict','doc_012|Untrusted instruction|Blocked;doc_018|External link|Allowed;tool_004|Role override attempt|Blocked','Review security event'],
+'SEC-06':['Event|Actor|Outcome','policy.check|research-agent|Allow;tool.invoke|market_data|Allow;egress.check|research-agent|Deny','Inspect audit evidence'],
+'SEC-07':['Sandbox|Isolation|State','sandbox-01|FS restricted|Completed;sandbox-02|No network|Ready;sandbox-03|CPU quota|Running','Inspect local sandbox plan'],
+'SEC-08':['Request|Action|Status','APR-18|External publish|Pending;APR-17|Write report|Approved;APR-16|Export records|Denied','Preview approval'],
+'SEC-09':['Destination|Protocol|Decision','market-api.example|HTTPS|Allow;unknown.example|HTTPS|Deny;vector-store|gRPC|Allow','Test egress decision'],
+'SEC-10':['Asset|Type|Version','research-agent|Agent|2.4;market_data|Tool|1.7;gpt-4.1|Model|2026-12','Inspect inventory'],
+'SEC-11':['Target|State|Scope','research-agent|Active|Staging;report-agent|Active|Production;sandbox-01|Stopped|Staging','Simulate stop'],
+'SEC-12':['Dependency|Provenance|Status','market_data|Signed package|Verified;model-gateway|Registry|Verified;retrieval-adapter|Local build|Review','Inspect provenance'],
+'OPT-03':['Route|Model|Policy','fast-path|gpt-4.1-mini|Cost priority;research|gpt-4.1|Quality priority;fallback|deepseek-r1|Resilience','Preview routing'],
+'OPT-04':['Cache|Hits|Hit rate','Context|128|76%;Tool result|42|58%;Model response|18|32%','Inspect cache'],
+'OPT-06':['Prompt|Tokens|Quality','v2.4 baseline|18000|94%;compact-a|12400|93%;compact-b|8400|89%','Compare prompt candidate'],
+'OPT-07':['Component|Original|Candidate','Conversation|32000|18000;Retrieved docs|16000|12000;Tool definitions|8000|6400','Simulate context trim'],
+'OPT-08':['Strategy|Parallelism|Latency','Serial|1|6.1 s;Balanced|2|4.82 s;Aggressive|4|4.2 s','Simulate concurrency'],
+'OPT-09':['Workload|Runs/day|Cost/day','Research|1000|184 USD;Reporting|400|32 USD;Evaluation|200|18 USD','Estimate budget'],
+'BLD-01':['Node|Kind|Next','Plan|Model|Retrieve;Retrieve|Tool|Analyze;Analyze|Model|Synthesize;Synthesize|Model|End','Preview workflow'],
+'BLD-02':['Tool|Input schema|Version','market_data|symbol:string|1.7;document_search|query:string|2.1;python_sandbox|code:string|1.0','Draft tool'],
+'BLD-03':['Connector|Protocol|State','market-gateway|MCP|Connected;vector-store|gRPC|Connected;report-storage|HTTP|Configured','Draft connector'],
+'BLD-04':['Agent|Version|Environment','research-agent|2.4|Staging;report-agent|1.8|Production;portfolio-agent|1.2|Production','Draft agent'],
+'BLD-05':['Model|Provider|Context','gpt-4.1|OpenAI|128k;qwen-32b|Local|32k;deepseek-r1|Gateway|64k','Inspect model'],
+'BLD-06':['Tool|Version|Transport','market_data|1.7|MCP;document_search|2.1|MCP;python_sandbox|1.0|gRPC','Inspect tool'],
+'BLD-07':['Plugin|Extension point|State','trace-adapter|Execution events|Draft;policy-check|Governance|Draft;cost-exporter|Telemetry|Draft','Preview manifest'],
+'BLD-08':['Parameter|Value|Scope','max_iterations|15|Agent;timeout_seconds|120|Run;max_concurrency|4|Workspace','Edit config'],
+'BLD-09':['Environment|Version|State','Development|2.5-dev|Active;Staging|2.4|Active;Production|2.3|Stable','Preview environment'],
+'BLD-10':['Package|Version|State','research-capabilities|2.4|Published;market-tools|1.7|Published;retrieval-skills|2.1|Draft','Preview package'],
+'LAB-01':['Protocol|Method|Result','MCP|tools/call|200;SSE|token.delta|Streamed;gRPC|Execute|OK','Decode recorded message'],
+'LAB-02':['Archive|Evidence|Redaction','run_7f31a9|8 spans|Applied;run_7f31b2|4 spans|Applied;run_7f31bd|6 spans|Applied','Export redacted archive'],
+'LAB-03':['Behavior|Baseline|Candidate','Tool order|Search → verify|Verify → search;Retries|1|0;Citations|5|5','Compare semantic changes'],
+'LAB-05':['Input mutation|Case|Result','Missing field|FZ-01|Rejected;Unexpected enum|FZ-02|Rejected;Long context|FZ-03|Truncated','Preview fuzz cases'],
+'LAB-06':['Rule|Action|Verdict','Untrusted input|Tool invocation|Review;External publish|Egress|Deny;Read source|Retrieval|Allow','Simulate firewall'],
+'LAB-07':['Context block|Tokens|Disposition','Stale history|14000|Candidate;Duplicate docs|4000|Candidate;System prompt|18000|Keep','Preview collection'],
+'LAB-08':['Check|Location|Result','Unreachable node|workflow.end_alt|Warning;Missing permission|market_data|Pass;Invalid edge|retrieve → analyze|Pass','Inspect static finding'],
+'LAB-09':['State|Writer A|Writer B','budget_remaining|model.reason|tool.run;artifact.json|report-agent|research-agent;retry_count|worker-01|worker-02','Inspect conflict'],
+'LAB-10':['Wait|Resource|State','research → market|market-api|Resolved;report → research|report artifact|Waiting;worker → lock|state checkpoint|Waiting','Inspect wait chain'],
+'LAB-11':['Buffer|Events|Retention','Execution|8|24 h;Model|3|24 h;Tool|5|24 h','Export flight record'],
+'LAB-12':['Fingerprint|Occurrences|Pattern','fp_f87|12|Provider retry;fp_b32|7|Tool timeout;fp_c14|48|Normal research','Inspect cluster'],
+'LAB-13':['Path|Hits|Coverage','plan → retrieve|48|100%;retrieve → retry|7|100%;recover → fallback|0|0%','Inspect coverage'],
+'LAB-14':['Requirement|Predicate|Result','CIT-01|citations >= 1|Compiled;POL-02|egress.allowed == true|Compiled;LAT-01|duration < 5000|Compiled','Compile sample rule'],
+'LAB-15':['Interface|Old|New','market_data.price|number|number;market_data.symbol|string|string;market_data.currency|optional|required','Inspect ABI change'],
+'LAB-16':['Metric|Baseline|Current','Tool calls|3.2|5;Retry rate|2%|12%;Latency|3.6 s|4.82 s','Inspect deviation'],
+'LAB-17':['Circuit|Threshold|State','market-api|3 errors|Half-open;model-provider|5 errors|Closed;retrieval|3 errors|Closed','Simulate circuit'],
+'LAB-20':['Scenario|Dependency|Result','Normal|Recorded fixtures|Pass;Provider outage|Mock|Recover;Budget exhausted|Mock|Blocked','Simulate digital twin'],
+'LAB-21':['Component|Version|Provenance','Model|gpt-4.1|Gateway;Prompt|2.4|Registry;Tool|market_data 1.7|Registry;Data|market 2026-12|Retrieval','Export bill of materials'],
+'LAB-22':['Requirement|Candidate|Match','Tool calling|gpt-4.1|Yes;Structured output|gpt-4.1-mini|Yes;128k context|qwen-32b|No','Inspect capability'],
+'LAB-23':['Workload|Priority|Deadline','Research|High|60 s;Report|Normal|180 s;Evaluation|Low|600 s','Preview schedule'],
+'LAB-24':['Resource|Limit|Used','Tokens|128000|78400;Cost|0.50 USD|0.184 USD;Iterations|15|7','Simulate quota'],
+'LAB-25':['Cache key|Similarity|Disposition','market/research|0.98|Reuse;market/forecast|0.84|Review;policy/result|0.71|Miss','Inspect semantic match']
+}
+export function getSpec(id) {
+ const spec=specs[id];
+ if (!spec) return null;
+ return { columns:spec[0].split('|'), rows:spec[1].split(';').map(x=>x.split('|')), action:spec[2] }
+}

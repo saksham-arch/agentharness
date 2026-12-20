@@ -11,15 +11,16 @@ import { tuff } from './lib.js'
 
 // Page modules load when a page is first opened, not at boot. After the first page paints, the rest are
 // fetched in idle time, and hovering a nav link fetches that page early, so later navigation is instant.
-const PAGE_MODULES = { archive:()=>import("./archive.js"), run: () => import('./run.js'), monitor: () => import('./monitor.js'), home: () => import('./home.js'), improve: () => import('./improve.js'), govern: () => import('./govern.js'), chain: () => import('./chain.js'), admin: () => import('./admin.js'), workshop: () => import('./workshop.js'), review: () => import('./review.js'), charts: () => import('./page-charts.js') }
+const PAGE_MODULES = { engineering: () => import("./engineering.js"), archive:()=>import("./archive.js"), run: () => import('./run.js'), monitor: () => import('./monitor.js'), home: () => import('./home.js'), improve: () => import('./improve.js'), govern: () => import('./govern.js'), chain: () => import('./chain.js'), admin: () => import('./admin.js'), workshop: () => import('./workshop.js'), review: () => import('./review.js'), charts: () => import('./page-charts.js') }
 const loaded = {}
 const mod = (k) => (loaded[k] instanceof Promise ? loaded[k] : loaded[k] ? Promise.resolve(loaded[k]) : (loaded[k] = PAGE_MODULES[k]().then((m) => (loaded[k] = m))))
 const now = (k) => (loaded[k] && !(loaded[k] instanceof Promise) ? loaded[k] : null)
-const MODULE_FOR = { archive:'archive',profile:'archive',studio:'archive', overview: 'home', runs: 'monitor', incidents: 'monitor', evals: 'improve', compare: 'improve', optimize: 'improve', tools: 'workshop', review: 'review', chain: 'chain', approvals: 'govern', policies: 'govern', policy: 'govern', audit: 'govern', sources: 'admin', connect: 'admin', settings: 'admin', run: 'run' }
+const MODULE_FOR = { engineering: 'engineering', archive:'archive',profile:'archive',studio:'archive', overview: 'home', runs: 'monitor', incidents: 'monitor', evals: 'improve', compare: 'improve', optimize: 'improve', tools: 'workshop', review: 'review', chain: 'chain', approvals: 'govern', policies: 'govern', policy: 'govern', audit: 'govern', sources: 'admin', connect: 'admin', settings: 'admin', run: 'run' }
 const prefetchAll = () => (window.requestIdleCallback ?? ((f) => setTimeout(f, 300)))(() => Object.keys(PAGE_MODULES).forEach((k) => mod(k).catch(() => {})))
 addEventListener('pointerover', (e) => { const a = e.target.closest?.('.nav a[href^="#/"], .recent a'); if (!a) return; const page = a.getAttribute('href').slice(2).split(/[/?]/)[0] || 'overview'; const k = MODULE_FOR[page]; if (k) mod(k).catch(() => {}) }, { passive: true })
 
 const NAV = [
+  ['Engineering', [['engineering', '#/engineering/directory', 'code', 'Workbench']]],
   ['Monitor', [['overview', '#/', 'overview', 'Overview'], ['runs', '#/runs', 'runs', 'Runs'], ['archive','#/archive','search','Sessions'], ['profile','#/profile','optimize','Profiler'], ['incidents', '#/incidents', 'incidents', 'Incidents']]],
   ['Improve', [['evals', '#/evals', 'evals', 'Evals and releases'], ['chain', '#/chain', 'branch', 'Agent chain'], ['optimize', '#/optimize', 'optimize', 'Optimize'], ['studio','#/studio','evals','Experiments'], ['tools', '#/tools', 'tools', 'Tools and skills'], ['review', '#/review', 'audit', 'Work review']]],
   ['Govern', [['approvals', '#/approvals', 'approvals', 'Approvals'], ['policies', '#/policies', 'policy', 'Policies'], ['audit', '#/audit', 'audit', 'Audit log']]],
@@ -133,9 +134,11 @@ async function openPalette() {
   members ??= (await get('/api/settings').catch(() => ({ members: [] }))).members
   S.registry = await get('/api/registry/assets').catch(() => [])
   const go = (h) => () => (location.hash = h)
+  const engineering = await import('./engineering-catalog.js')
   const agents = [...new Set(S.fleet.threads.map((t) => t.project))].sort()
   const items = [
     ...NAV.flatMap(([g, list]) => list.map(([, href, ic, label]) => ({ group: 'Pages', label, hint: g, ic, run: go(href) }))),
+    ...engineering.tools.map(([id,label,hint]) => ({group:'Engineering tools',label,hint,ic:'code',run:go('#/engineering/'+id)})),
     ...agents.flatMap((p) => [
       { group: 'Agents', label: `${p} runs`, hint: 'Runs', ic: 'runs', run: go(`#/runs?project=${encodeURIComponent(p)}`) },
       { group: 'Agents', label: `Tune ${p} tools and prompt`, hint: 'Agent chain', ic: 'branch', run: go(`#/chain?project=${encodeURIComponent(p)}`) },
@@ -231,6 +234,7 @@ async function router() {
     const skel = setTimeout(() => { if (token === navSeq && center.firstElementChild===previousPage) center.innerHTML = `<div class="page skel-page">${tuff('SkeletonGroup', { label: 'Loading the page' }, { block: true })}<div class="skel-grid">${tuff('CardSkeleton', { media: true }, { block: true })}${tuff('CardSkeleton', { media: true }, { block: true })}${tuff('CardSkeleton', { media: false }, { block: true })}</div></div>` }, 180)
     try {
     switch (route.page) {
+      case 'engineering': (await mod('engineering')).renderEngineering(route); break
       case 'archive': case 'profile': case 'studio': await (await mod('archive')).renderArchive(route); break
       case 'overview': await (await mod('home')).renderOverview(); break
       case 'runs': (await mod('monitor')).renderRuns(); break

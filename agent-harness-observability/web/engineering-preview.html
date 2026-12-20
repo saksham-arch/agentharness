@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harness Observatory · Engineering Workbench</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./fonts/fonts.css">
+<link rel="stylesheet" href="./engineering.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('aho-theme')||'dark'}catch{}</script>
+</head>
+<body>
+<main id="engineering-preview" style="height:100vh;overflow:auto"></main>
+<script type="module">
+import {renderEngineering} from './engineering.js';
+const mount=document.getElementById('engineering-preview');
+function render(){renderEngineering({id:location.hash.split('/')[2]||'directory'},mount,true)}
+window.addEventListener('hashchange',render);render()
+</script>
+</body>
+</html>
