@@ -1,2 +1,9 @@
 .vercel
 .env*
+.node_modules
+
+/integrations/native/agentsview
+/integrations/native/av.tar.gz
+
+/integrations/native/agentsview
+/integrations/native/av.tar.gz
