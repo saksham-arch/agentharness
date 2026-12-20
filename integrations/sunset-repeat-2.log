@@ -1,0 +1,19 @@
+✖ the landscape spans the viewport behind the app without blocking scrolling (16760.183291ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17621.786666
+
+✖ failing tests:
+
+test at e2e/ui.test.mjs:10:37
+✖ the landscape spans the viewport behind the app without blocking scrolling (16760.183291ms)
+  page.waitForFunction: Timeout 10000ms exceeded.
+      at seek (/Users/sakshamtyagi/agentharness/agent-harness-observability/e2e/ui.test.mjs:275:15)
+      at async TestContext.<anonymous> (/Users/sakshamtyagi/agentharness/agent-harness-observability/e2e/ui.test.mjs:293:15) {
+    name: 'TimeoutError'
+  }

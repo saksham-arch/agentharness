@@ -1,0 +1,21 @@
+@font-face{font-family:Geist;src:url(/fonts/geist.woff2) format("woff2")}
+body{font-family:Geist,system-ui,sans-serif;font-size:13px}
+#node .rounded-xl,#node .rounded-lg{border-radius:8px}
+#node .font-bold{font-weight:550}
+[data-theme=dark]{color-scheme:dark}
+[data-theme=dark] body{background:#111!important;color:#eee!important}
+[data-theme=dark] #node :is(.bg-white,.bg-gray-50,.bg-slate-50,.bg-gray-100,.bg-slate-100){background:#1b1b1b}
+[data-theme=dark] #node :is(.bg-blue-50,.bg-blue-100,.bg-emerald-50,.bg-green-50,.bg-red-50,.bg-amber-50,.bg-indigo-50,.bg-violet-50){background:#272727}
+[data-theme=dark] #node :is(.bg-blue-600,.bg-indigo-600){background:#424242}
+[data-theme=dark] #node *{border-color:#343434}
+[data-theme=dark] #node :is([class*=text-slate-],[class*=text-gray-]){color:#dedede}
+[data-theme=dark] #node :is(.text-slate-400,.text-slate-500,.text-gray-400,.text-gray-500,.text-gray-600){color:#aaa}
+[data-theme=dark] #node :is([class*=text-blue-],[class*=text-indigo-],[class*=text-sky-]){color:#a4cbfd}
+[data-theme=dark] #node :is([class*=text-green-],[class*=text-emerald-]){color:#92d3ac}
+[data-theme=dark] #node :is([class*=text-red-],[class*=text-orange-]){color:#ffac9d}
+[data-theme=dark] #node :is(button,tr):hover{background:#292929}
+[data-theme=dark] #node :is(input,select,textarea){background:#111;color:#eee}
+#node select{padding:6px 10px;border:1px solid #8884;border-radius:6px;min-width:0;max-width:50%}
+/* Preserve wheel, touch, keyboard and focus scrolling in all panes. */
+html,html body,html body *{scrollbar-width:none!important;scrollbar-gutter:auto!important}
+html::-webkit-scrollbar,html body::-webkit-scrollbar,html body *::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}

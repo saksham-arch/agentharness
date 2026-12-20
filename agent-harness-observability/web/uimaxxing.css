@@ -1,0 +1,67 @@
+/*!
+ * UImaxxing™ — © 2026 Yogi Suria. All rights reserved.
+ * Free to use, modify and ship in your own products, commercial ones
+ * included. Not for republication as a component library, and not as
+ * machine-learning training data. See LICENSE.
+ * @author Yogi Suria <yogi@jumper.xyz>
+ * @license SEE LICENSE IN LICENSE
+ * @preserve
+ * provenance-mark: uim1-1ea983e5.4ff5a28a
+ */
+
+/* Scoped product integration: original surfaces/strokes; host theme and static interactions. */
+.uim {
+  --color-surface: var(--surface); --color-stage-2: var(--bg);
+  --color-raised: var(--hover); --color-raised-2: var(--active);
+  --ink: 255 255 255;
+}
+:root[data-theme="light"] .uim { --ink: 17 17 24; }
+
+.uim.fill-panel {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-surface) 0%,
+    var(--color-raised) 55%,
+    var(--color-raised-2) 100%
+  );
+}
+
+.uim.fill-well {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-stage-2) 0%,
+    color-mix(in oklab, var(--color-raised) 70%, var(--color-raised-2)) 60%,
+    var(--color-raised-2) 100%
+  );
+}
+
+.uim.stroke-lit {
+  --stroke: radial-gradient(
+    140% 120% at 50% 0%,
+    rgb(var(--ink) / 0.22),
+    rgb(var(--ink) / 0.07) 45%,
+    rgb(var(--ink) / 0.03) 100%
+  );
+}
+
+.uim.stroke-bevel {
+  position: relative;
+}
+
+.uim.stroke-lit, .uim.stroke-bevel { position: relative; border: 0; }
+.uim.stroke-lit::before, .uim.stroke-bevel::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+  background: var(--stroke); pointer-events: none;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask-composite: exclude;
+}
+.uim, .uim * { animation: none; transition: none; }
+
+/* CategoryNav geometry adapted to the existing route links. */
+.uim-category-nav { display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 4px 8px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.uim-category-nav > a { flex: none; scroll-snap-align: start; min-height: 32px; padding: 6px 10px; border-radius: 6px; }
+.uim-category-nav > a.on { background: var(--active); }
+.trace-transport.uim { border-radius: 8px; padding: 4px; }
+.page-toolbar.uim.stroke-lit { position: sticky; }
+.run-head .sub { height: auto; min-height: 52px; overflow: visible; padding-bottom: 8px; }
+.run-head .tabs-line.uim-category-nav { width: 100%; min-width: 0; }

@@ -1,0 +1,18 @@
+
+                      ░██   ░██               ░██                             
+  ░█████   ░███████ ░██████ ░██  ░██████████  ░██ ░███████  ░██████  ░██░████ 
+ ░██  ░██  ░██   ░██  ░██   ░██ ░██  ░██  ░██ ░██     ░███ ░██   ░██ ░███     
+░██    ░██ ░██   ░██  ░██   ░██ ░██  ░██  ░██ ░██   ░███   ░████████ ░██      
+ ░██  ░██  ░██   ░██  ░██   ░██ ░██  ░██  ░██ ░██ ░███     ░██       ░██      
+  ░█████   ░██░████    ░███ ░██ ░██  ░██  ░██ ░██ ░███████  ░██████  ░██      
+           ░██                                                                
+
+Opik Optimizer SDK Version: 3.2.0
+MetaPromptOptimizer ['self', 'prompt', 'dataset', 'metric', 'agent', 'experiment_config', 'n_samples', 'n_samples_minibatch', 'n_samples_strategy', 'auto_continue', 'project_name', 'optimization_id', 'validation_dataset', 'max_trials', 'allow_tool_use', 'optimize_prompts', 'optimize_tools', 'args', 'kwargs'] []
+GepaOptimizer ['self', 'prompt', 'dataset', 'metric', 'agent', 'experiment_config', 'n_samples', 'n_samples_minibatch', 'n_samples_strategy', 'auto_continue', 'project_name', 'optimization_id', 'validation_dataset', 'max_trials', 'allow_tool_use', 'optimize_prompts', 'optimize_tools', 'args', 'kwargs'] []
+EvolutionaryOptimizer ['self', 'prompt', 'dataset', 'metric', 'agent', 'experiment_config', 'n_samples', 'n_samples_minibatch', 'n_samples_strategy', 'auto_continue', 'project_name', 'optimization_id', 'validation_dataset', 'max_trials', 'allow_tool_use', 'optimize_prompts', 'optimize_tools', 'args', 'kwargs'] []
+HierarchicalReflectiveOptimizer ['self', 'prompt', 'dataset', 'metric', 'agent', 'experiment_config', 'n_samples', 'n_samples_minibatch', 'n_samples_strategy', 'auto_continue', 'project_name', 'optimization_id', 'validation_dataset', 'max_trials', 'allow_tool_use', 'optimize_prompts', 'optimize_tools', 'args', 'kwargs'] []
+FewShotBayesianOptimizer ['self', 'prompt', 'dataset', 'metric', 'agent', 'experiment_config', 'n_samples', 'n_samples_minibatch', 'n_samples_strategy', 'auto_continue', 'project_name', 'optimization_id', 'validation_dataset', 'max_trials', 'allow_tool_use', 'optimize_prompts', 'optimize_tools', 'args', 'kwargs'] []
+ParameterOptimizer ['self', 'prompt', 'dataset', 'metric', 'agent', 'experiment_config', 'n_samples', 'n_samples_minibatch', 'n_samples_strategy', 'auto_continue', 'project_name', 'optimization_id', 'validation_dataset', 'max_trials', 'args', 'kwargs'] []
+['name', 'system', 'user', 'messages', 'tools', 'function_map', 'model', 'model_parameters', 'model_kwargs', 'kwargs']
+dict_keys(['schema_version', 'details_version', 'optimizer', 'prompt', 'score', 'metric_name', 'optimization_id', 'dataset_id', 'initial_prompt', 'initial_score', 'details', 'history', 'llm_calls', 'llm_calls_tools', 'llm_cost_total', 'llm_token_usage_total'])

@@ -1,0 +1,14 @@
+test
+examples
+upstream
+.claude
+*.log
+web-src
+node_modules
+
+e2e
+.env*
+.git
+work
+outputs
+*.jsonl

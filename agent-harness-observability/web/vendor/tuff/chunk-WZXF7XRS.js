@@ -1,0 +1,1 @@
+var t=[.23,1,.32,1],o=[.77,0,.175,1],s="cubic-bezier(0.23, 1, 0.32, 1)",n="cubic-bezier(0.77, 0, 0.175, 1)",e={type:"spring",duration:.3,bounce:0},c={duration:.2,ease:t},r={duration:.14,ease:t},a={duration:0};export{t as a,o as b,s as c,n as d,e,c as f,r as g,a as h};

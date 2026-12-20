@@ -1,0 +1,45 @@
+✔ the demo workspace boots with seeded runs, approvals and a live policy (2473.345ms)
+✔ roles decide what each member can change (17.728708ms)
+✔ identity-aware policy: contractors cannot run shell, large refunds wait for a second person (23.686667ms)
+✔ approvals enforce role and separation of duties, and the decision reaches the run (74.948583ms)
+✔ strict enforce mode refuses a policy it cannot enforce; valid changes are versioned and roll back (44.24275ms)
+✔ policy activity reports which live rules fired and on whom (3.917ms)
+✔ issues get an owner and a lifecycle, and every change is audited (6.63325ms)
+✔ chain optimizer: verify before apply, held-out check, versioned override, revert (24.565542ms)
+✔ removing a tool no recorded run calls is checked as safe and saves tokens (9.437291ms)
+✔ ingest: a run sent over the API and over OTLP is stored and diagnosed (15.974625ms)
+✔ the demo keeps external integrations disconnected and imports turned off (3.163667ms)
+✔ release decision requires distinct completed versions with identical graded tasks (591.528ms)
+✔ OTLP isolates traces and deduplicates repeated deliveries across transports (136.192584ms)
+✔ email masking applies to uploads, file imports and nested live content including attributes (130.732208ms)
+✖ AgentsView and AgentSight exports feed the archive, search and profile (119.687709ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 14
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3890.013333
+
+✖ failing tests:
+
+test at e2e/trust-integrations.test.mjs:50:1
+✖ AgentsView and AgentSight exports feed the archive, search and profile (119.687709ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'generic'
+  - 'agentsview'
+  
+      at TestContext.<anonymous> (file:///Users/sakshamtyagi/agentharness/agent-harness-observability/e2e/trust-integrations.test.mjs:55:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'generic',
+    expected: 'agentsview',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

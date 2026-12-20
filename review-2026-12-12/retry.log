@@ -1,0 +1,11 @@
+✔ Optimize and Work profile show learning across runs, and the System tab holds up on a phone (38764.571958ms)
+✔ create a tool, see checks while editing, save a version and add a test case (9389.569916ms)
+✔ get_order: compare versions, run tests against production, release a draft to eval (3878.701666ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 70696.937875

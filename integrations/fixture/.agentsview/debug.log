@@ -1,0 +1,50 @@
+2026/12/12 12:42:35 migration: added column sessions.trends_generation
+2026/12/12 12:42:35 migration: added column sessions.tools_generation
+2026/12/12 12:42:35 building SQLite activity index; startup waits for the tool-result scan to finish
+2026/12/12 12:42:35 building SQLite analytics metadata index; startup waits for the message scan to finish
+2026/12/12 12:42:35 building SQLite substring search index; scanning all messages
+2026/12/12 12:42:35 migration: added column conversation_messages.usage_key
+2026/12/12 12:42:35 migration: added column conversation_messages.usage_revision
+2026/12/12 12:42:35 kata: hub eligibility disabled
+2026/12/12 12:42:35 Starting server at http://127.0.0.1:17473
+2026/12/12 12:42:35 discovered 1 files (1 claude, 0 codex, 0 copilot, 0 gemini, 0 cursor, 0 amp, 0 zencoder, 0 iflow, 0 vscode-copilot, 0 visualstudio-copilot, 0 pi, 0 omp, 0 kiro, 0 zed, 0 vibe) in 15ms
+2026/12/12 12:42:35 file sync: 1 files (1 synced, 0 skipped, 0 failed) in 38ms
+2026/12/12 12:42:35 warp sync: 0s
+2026/12/12 12:42:35 forge sync: 0s
+2026/12/12 12:42:35 piebald sync: 0s
+2026/12/12 12:42:35 zcode sync: 0s
+2026/12/12 12:42:35 goose sync: 0s
+2026/12/12 12:42:35 crush sync: 0s
+2026/12/12 12:42:35 freebuff desktop sync: 0s
+2026/12/12 12:42:35 persist skip cache (0 entries): 0s
+2026/12/12 12:42:35 discovered 1 files (1 claude, 0 codex, 0 copilot, 0 gemini, 0 cursor, 0 amp, 0 zencoder, 0 iflow, 0 vscode-copilot, 0 visualstudio-copilot, 0 pi, 0 omp, 0 kiro, 0 zed, 0 vibe) in 4ms
+2026/12/12 12:42:35 file sync: 1 files (0 synced, 1 skipped, 0 failed) in 3ms
+2026/12/12 12:42:35 warp sync: 0s
+2026/12/12 12:42:35 forge sync: 0s
+2026/12/12 12:42:35 piebald sync: 0s
+2026/12/12 12:42:35 zcode sync: 0s
+2026/12/12 12:42:35 goose sync: 0s
+2026/12/12 12:42:35 crush sync: 0s
+2026/12/12 12:42:35 freebuff desktop sync: 0s
+2026/12/12 12:42:35 persist skip cache (0 entries): 0s
+2026/12/12 12:42:35 usage cache backfill: covered 0 sessions (0 deleted), built 0 daily rows and 0 exception rows in 0 groups in 3ms
+2026/12/12 12:42:36 deferred startup sync completed after no foreground request arrived
+2026/12/12 12:42:36 watcher: authoritative full sync requested (pending overflows=0 lost_events=false reasons=caller_request)
+2026/12/12 12:42:37 usage cache backfill: covered 1 sessions (0 deleted), built 1 daily rows and 0 exception rows in 0 groups in 8ms
+2026/12/12 12:42:40 GET /api/v1/sessions
+2026/12/12 12:42:46 GET /api/v1/sessions
+2026/12/12 12:42:46 GET /api/v1/sessions/55667788-1111-2222-3333-444444444444/messages
+2026/12/12 12:43:13 GET /api/v1/sessions/55667788-1111-2222-3333-444444444444
+2026/12/12 12:43:13 GET /api/v1/sessions/55667788-1111-2222-3333-444444444444/messages
+2026/12/12 12:49:45 GET /api/v1/sessions/55667788-1111-2222-3333-444444444444/messages
+2026/12/12 12:52:05 GET /api/v1/sessions/55667788-1111-2222-3333-444444444444
+2026/12/12 12:52:05 GET /api/v1/sessions/55667788-1111-2222-3333-444444444444/messages
+2026/12/12 12:52:05 GET /api/v1/sessions/55667788-1111-2222-3333-444444444444
+2026/12/12 12:57:35 Running scheduled reconciliation...
+2026/12/12 12:57:35 scheduled reconciliation started: targets=0
+2026/12/12 12:57:35 scheduled reconciliation finished: targets=0 failed=0 duration=0s outcome=completed
+2026/12/12 13:08:18 GET /api/v1/search
+2026/12/12 13:08:18 watcher: 0 file(s) changed, triggering sync
+2026/12/12 13:08:19 GET /api/v1/sessions/55667788-1111-2222-3333-444444444444/export
+2026/12/12 13:08:23 watcher: 0 file(s) changed, triggering sync
+2026/12/12 13:08:34 GET /api/v1/search

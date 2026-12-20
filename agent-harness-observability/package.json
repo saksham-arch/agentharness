@@ -1,0 +1,45 @@
+{
+  "name": "agent-harness-observability",
+  "version": "0.1.0",
+  "description": "Observability, debugging, replay and security enforcement infrastructure for anyone building, testing or running agent harnesses.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "aho": "./bin/aho.mjs"
+  },
+  "engines": {
+    "node": ">=22.15"
+  },
+  "scripts": {
+    "start": "node bin/aho.mjs serve",
+    "demo": "node bin/aho.mjs serve --demo",
+    "test": "node --test --test-concurrency=1 e2e/",
+    "build:charts": "esbuild web-src/charts.jsx --bundle --format=esm --minify --target=es2020 --jsx=automatic --define:process.env.NODE_ENV='\"production\"' --outfile=web/vendor/charts.js --legal-comments=eof",
+    "test:e2e": "node --test --test-concurrency=1 e2e/",
+    "build:controls": "esbuild web-src/controls.jsx --bundle --format=esm --minify --target=es2020 --jsx=automatic --define:process.env.NODE_ENV='\"production\"' --outfile=web/vendor/controls.js --legal-comments=eof",
+    "build:tuff": "node web-src/tuff/build.mjs"
+  },
+  "devDependencies": {
+    "@base-ui/react": "1.9.0",
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@phosphor-icons/react": "^2.1.10",
+    "@tailwindcss/cli": "^4.3.5",
+    "clsx": "^2.1.1",
+    "esbuild": "^0.24.2",
+    "motion": "^12.43.0",
+    "playwright-core": "^1.49.1",
+    "radix-ui": "^1.8.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "reaviz": "^16.2.2",
+    "tailwind-merge": "^3.7.0",
+    "tailwindcss": "^4.3.5"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.8.2"
+  },
+  "overrides": {
+    "zod": "^4.6.6"
+  }
+}

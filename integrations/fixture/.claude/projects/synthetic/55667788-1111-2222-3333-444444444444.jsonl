@@ -1,0 +1,2 @@
+{"sessionId":"55667788-1111-2222-3333-444444444444","uuid":"1","type":"user","timestamp":"2026-12-12T08:00:00Z","cwd":"/tmp/synthetic","message":{"role":"user","content":"Check the calendar fixture"}}
+{"sessionId":"55667788-1111-2222-3333-444444444444","uuid":"2","type":"assistant","timestamp":"2026-12-12T08:00:06Z","cwd":"/tmp/synthetic","message":{"role":"assistant","id":"test_msg","model":"claude-sonnet-4","usage":{"input_tokens":30,"output_tokens":12},"content":[{"type":"text","text":"The demo calendar test is green."}]}}

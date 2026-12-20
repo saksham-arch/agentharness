@@ -1,0 +1,154 @@
+/* TUFFUI (https://tuffui.com, MIT) theme and utilities for the dashboard.
+   Built with `npm run build:tuff` into web/vendor/tuff.css.
+   No Tailwind preflight: the dashboard keeps its own base styles, and a scoped
+   reset below applies only inside TUFFUI hosts and their portals. */
+@import "tailwindcss/theme.css";
+@import "tailwindcss/utilities.css";
+
+@source "./registry";
+@source not "./registry/**/demo.tsx";
+@source not "./registry/use-mock-run";
+@source "./components";
+@source "./index.tsx";
+@source "../../web/*.js";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Tokens are global so Radix portals (menus, popovers, dialogs, selects) that
+   mount on <body> read the same theme. Dark is the default, like the app. */
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.155 0 0);
+  --foreground: oklch(0.97 0 0);
+  --surface: oklch(0.212 0 0);
+  --surface-inset: oklch(0.172 0 0);
+  --surface-raised: oklch(0.265 0 0);
+  --border: oklch(1 0 0 / 0.06);
+  --muted-foreground: oklch(0.68 0.004 286);
+  --ring: color-mix(in oklab, var(--brand) 60%, transparent);
+  --brand: #0a84ff;
+  --brand-foreground: #ffffff;
+  --positive: #30d158;
+  --negative: #ff453a;
+  --warning: #ff9f0a;
+  --button: linear-gradient(0deg, #fff 0%, #ababab 100%);
+  --button-hover: linear-gradient(0deg, #fff 0%, #c2c2c2 100%);
+  --button-foreground: #111111;
+  --button-edge: rgba(255, 255, 255, 0.5);
+  --button-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.1);
+  --button-secondary: linear-gradient(180deg, #1d1d1d 0%, #262626 100%);
+  --button-secondary-hover: linear-gradient(180deg, #242424 0%, #2d2d2d 100%);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --background: oklch(0.975 0.0015 286);
+    --foreground: oklch(0.2 0.004 286);
+    --surface: oklch(0.948 0.002 286);
+    --surface-inset: oklch(1 0 0);
+    --surface-raised: oklch(0.912 0.003 286);
+    --border: oklch(0.2 0.004 286 / 0.07);
+    --muted-foreground: oklch(0.5 0.008 286);
+    --ring: color-mix(in oklab, var(--brand) 55%, transparent);
+    --brand: #0071e3;
+    --positive: #248a3d;
+    --negative: #d70015;
+    --warning: #c93400;
+    --button: linear-gradient(0deg, #fff 0%, #e6e6e6 100%);
+    --button-hover: linear-gradient(0deg, #fff 0%, #eeeeee 100%);
+    --button-edge: rgba(0, 0, 0, 0.1);
+    --button-shadow: 0 0 #0000;
+    --button-secondary: linear-gradient(180deg, #e2e2e2 0%, #ececec 100%);
+    --button-secondary-hover: linear-gradient(180deg, #dadada 0%, #e4e4e4 100%);
+  }
+}
+:root[data-theme="light"] {
+  --background: oklch(0.975 0.0015 286);
+  --foreground: oklch(0.2 0.004 286);
+  --surface: oklch(0.948 0.002 286);
+  --surface-inset: oklch(1 0 0);
+  --surface-raised: oklch(0.912 0.003 286);
+  --border: oklch(0.2 0.004 286 / 0.07);
+  --muted-foreground: oklch(0.5 0.008 286);
+  --ring: color-mix(in oklab, var(--brand) 55%, transparent);
+  --brand: #0071e3;
+  --positive: #248a3d;
+  --negative: #d70015;
+  --warning: #c93400;
+  --button: linear-gradient(0deg, #fff 0%, #e6e6e6 100%);
+  --button-hover: linear-gradient(0deg, #fff 0%, #eeeeee 100%);
+  --button-edge: rgba(0, 0, 0, 0.1);
+  --button-shadow: 0 0 #0000;
+  --button-secondary: linear-gradient(180deg, #e2e2e2 0%, #ececec 100%);
+  --button-secondary-hover: linear-gradient(180deg, #dadada 0%, #e4e4e4 100%);
+}
+
+@theme inline {
+  --font-sans: "Geist", var(--sans, ui-sans-serif), system-ui, sans-serif;
+  --font-mono: "Geist Mono", var(--mono, ui-monospace), SFMono-Regular, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-inset: var(--surface-inset);
+  --color-surface-raised: var(--surface-raised);
+  --color-border: var(--border);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --color-warning: var(--warning);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --ease-ui-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-ui-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-fade-in: tuff-fade-in 150ms var(--ease-ui-out);
+  --animate-fade-up: tuff-fade-up 320ms var(--ease-ui-out) both;
+}
+@keyframes tuff-fade-in { from { opacity: 0; } }
+@keyframes tuff-fade-up { from { opacity: 0; translate: 0 8px; } }
+
+@utility label {
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
+
+/* Scoped reset: Tailwind preflight, limited to TUFFUI hosts and Radix portals. */
+.tuff { display: contents; }
+.tuff.tuff-block { display: block; }
+:where(.tuff) :where(*, ::before, ::after),
+:where([data-radix-popper-content-wrapper]) :where(*, ::before, ::after),
+:where([data-tuff-portal]) :where(*, ::before, ::after) {
+  box-sizing: border-box;
+  border: 0 solid var(--color-border);
+  margin: 0;
+  padding: 0;
+}
+:where(.tuff) :where(button, input, select, textarea, [role="button"]),
+:where([data-radix-popper-content-wrapper]) :where(button, input, select, textarea),
+:where([data-tuff-portal]) :where(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  letter-spacing: inherit;
+  border-radius: 0;
+}
+:where(.tuff) :where(h1, h2, h3, h4, h5, h6),
+:where([data-tuff-portal]) :where(h1, h2, h3, h4, h5, h6) { font-size: inherit; font-weight: inherit; }
+:where(.tuff) :where(ol, ul, menu), :where([data-tuff-portal]) :where(ol, ul, menu) { list-style: none; }
+:where(.tuff) :where(img, svg, video, canvas), :where([data-tuff-portal]) :where(img, svg, video, canvas) { display: block; vertical-align: middle; }
+:where(.tuff) :where(table) { border-collapse: collapse; text-indent: 0; }
+:where(.tuff) :where(a) { color: inherit; text-decoration: inherit; }
+:where(.tuff) :where(pre, code, kbd) { font-family: var(--font-mono); }
+.tuff, [data-tuff-portal], [data-radix-popper-content-wrapper] { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+:where(.tuff) ::placeholder { color: var(--color-muted-foreground); opacity: 1; }
+
+/* Shiki-free code: CodeBlock falls back to plain text. */
+:where(.tuff) .code pre { padding: 1rem 3rem 1rem 1.25rem; font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.6; background: transparent !important; width: max-content; min-width: 100%; }

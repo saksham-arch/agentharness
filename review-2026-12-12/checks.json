@@ -1,0 +1,128 @@
+{
+  "node": "v26.8.2",
+  "scope": "Temporary empty local server, synthetic records only",
+  "empty": {
+    "exit": 0,
+    "stdout": "empty  v1 → v2\n  pass rate 0.0% → 0.0%   cost +0%   0 regressed · 0 fixed\nPASS release gate\n",
+    "verdict": {
+      "pass": true,
+      "reasons": []
+    },
+    "tasks": []
+  },
+  "incomplete": {
+    "exit": 0,
+    "stdout": "incomplete  v1 → v2\n  pass rate 100.0% → 100.0%   cost +0%   0 regressed · 0 fixed\nPASS release gate\n",
+    "verdict": {
+      "pass": true,
+      "reasons": []
+    },
+    "tasks": [
+      [
+        "B",
+        "missing"
+      ],
+      [
+        "A",
+        "pass"
+      ]
+    ]
+  },
+  "control": {
+    "exit": 1,
+    "stdout": "control  v1 → v2\n  pass rate 100.0% → 0.0%   cost +0%   1 regressed · 0 fixed\n  regressed A Untitled thread  \nBLOCKED 1 task regressed (allowed 0); pass rate fell 100.0 points (allowed 2)\n",
+    "verdict": {
+      "pass": false,
+      "reasons": [
+        "1 task regressed (allowed 0)",
+        "pass rate fell 100.0 points (allowed 2)"
+      ]
+    },
+    "tasks": [
+      [
+        "A",
+        "regressed"
+      ]
+    ]
+  },
+  "otlp": {
+    "input": [
+      {
+        "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "spanId": "aaaaaaaaaaaaaaaa",
+        "name": "sample-a",
+        "startTimeUnixNano": "1750000000000000000",
+        "endTimeUnixNano": "1750000000010000000",
+        "attributes": [
+          {
+            "key": "gen_ai.tool.name",
+            "value": {
+              "stringValue": "sample-a"
+            }
+          }
+        ]
+      },
+      {
+        "traceId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "spanId": "bbbbbbbbbbbbbbbb",
+        "name": "sample-b",
+        "startTimeUnixNano": "1750000000000000000",
+        "endTimeUnixNano": "1750000000010000000",
+        "attributes": [
+          {
+            "key": "gen_ai.tool.name",
+            "value": {
+              "stringValue": "sample-b"
+            }
+          }
+        ]
+      }
+    ],
+    "deliveries": [
+      {
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
+          "status": 404,
+          "events": []
+        },
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": {
+          "status": 200,
+          "events": [
+            "sample-a tool.call",
+            "sample-b tool.call",
+            "sample-a tool.result",
+            "sample-b tool.result"
+          ]
+        }
+      },
+      {
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
+          "status": 404,
+          "events": []
+        },
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": {
+          "status": 200,
+          "events": [
+            "sample-a tool.call",
+            "sample-b tool.call",
+            "sample-a tool.result",
+            "sample-b tool.result",
+            "sample-a tool.call",
+            "sample-b tool.call",
+            "sample-a tool.result",
+            "sample-b tool.result"
+          ]
+        }
+      }
+    ]
+  },
+  "redaction": {
+    "requested": {
+      "atIngest": true,
+      "emails": true
+    },
+    "syntheticInput": "demo@example.invalid",
+    "ingest": "[email]",
+    "upload": "demo@example.invalid"
+  },
+  "sha256": "527067fdaea746d8bbfdb3b8c4971f682bdc5ae3b6aa27ac71c1f30d7c42549d"
+}

@@ -1,0 +1,42 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "aho",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "agent-harness-observability/bin/aho.mjs",
+        "serve",
+        "--demo",
+        "--port",
+        "7070"
+      ],
+      "port": 7070
+    },
+    {
+      "name": "aho-real",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "agent-harness-observability/bin/aho.mjs",
+        "serve",
+        "--port",
+        "7072"
+      ],
+      "port": 7072
+    },
+    {
+      "name": "aho-fresh",
+      "runtimeExecutable": "/usr/bin/env",
+      "runtimeArgs": [
+        "AHO_DEMO_DIR=/private/tmp/claude-501/-Users-sakshamtyagi--claude-spares-spare-V06U74/d02a8043-e251-49a7-b004-22c7f23152b8/scratchpad/demo",
+        "node",
+        "agent-harness-observability/bin/aho.mjs",
+        "serve",
+        "--demo",
+        "--port",
+        "7075"
+      ],
+      "port": 7075
+    }
+  ]
+}

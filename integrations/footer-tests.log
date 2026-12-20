@@ -1,0 +1,22 @@
+✖ every main page renders without errors (17788.807209ms)
+✔ workbench density, exports, navigation and integrated session workflows (44615.359ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 230421.265292
+
+✖ failing tests:
+
+test at e2e/ui.test.mjs:10:37
+✖ every main page renders without errors (17788.807209ms)
+  page.waitForSelector: Timeout 4000ms exceeded.
+  Call log:
+  [2m  - waiting for locator('#center .pixel-foot canvas') to be visible[22m
+  
+      at TestContext.<anonymous> (/Users/sakshamtyagi/agentharness/agent-harness-observability/e2e/ui.test.mjs:138:16) {
+    name: 'TimeoutError'
+  }

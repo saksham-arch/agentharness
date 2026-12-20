@@ -1,0 +1,5 @@
+import fs from 'node:fs'
+const q=s=>JSON.stringify(s)
+export function profile({project,home,port,executables,readPaths=[]}){
+ return `(version 1)\n(deny default)\n(allow process-fork)\n(allow sysctl-read)\n(allow mach-lookup (global-name "com.apple.system.logger") (global-name "com.apple.system.notification_center"))\n(allow file-read-metadata)\n(allow file-read-data (literal "/"))\n(allow file-read* ${['/System','/usr/lib','/usr/share','/Library/Apple','/opt/homebrew'].map(p=>`(subpath ${q(p)})`).join(' ')})\n(allow file-read* (literal "/dev/null") (literal "/dev/urandom") (literal "/dev/random"))\n(allow file-write* (literal "/dev/null") (literal "/dev/tty"))\n(allow file-read* (subpath ${q(project)}) (subpath ${q(home)}) ${readPaths.map(p=>`(subpath ${q(p)})`).join(' ')})\n(deny file-read-data (regex #"(^|/)\\.env($|\\.)|(^|/)id_(rsa|ed25519)$"))\n(allow file-write* (subpath ${q(home)}))\n(allow process-exec ${executables.map(p=>`(literal ${q(fs.realpathSync(p))})`).join(' ')})\n(allow network-outbound (remote ip "localhost:${port}"))\n`;
+}

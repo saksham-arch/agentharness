@@ -1,0 +1,80 @@
+✖ release decision requires distinct completed versions with identical graded tasks (515.077375ms)
+✖ OTLP isolates traces and deduplicates repeated deliveries across transports (255.087625ms)
+✖ email masking applies to uploads, file imports and nested live content including attributes (263.105208ms)
+✖ AgentsView and AgentSight exports feed the archive, search and profile (242.207792ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1388.006292
+
+✖ failing tests:
+
+test at e2e/trust-integrations.test.mjs:11:1
+✖ release decision requires distinct completed versions with identical graded tasks (515.077375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/sakshamtyagi/agentharness/agent-harness-observability/e2e/trust-integrations.test.mjs:14:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at e2e/trust-integrations.test.mjs:21:1
+✖ OTLP isolates traces and deduplicates repeated deliveries across transports (255.087625ms)
+  TypeError: events.map is not a function
+      at TestContext.<anonymous> (file:///Users/sakshamtyagi/agentharness/agent-harness-observability/e2e/trust-integrations.test.mjs:29:26)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at e2e/trust-integrations.test.mjs:33:1
+✖ email masking applies to uploads, file imports and nested live content including attributes (263.105208ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'demo@example.invalid'
+  - '[email]'
+  
+      at TestContext.<anonymous> (file:///Users/sakshamtyagi/agentharness/agent-harness-observability/e2e/trust-integrations.test.mjs:47:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'demo@example.invalid',
+    expected: '[email]',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at e2e/trust-integrations.test.mjs:50:1
+✖ AgentsView and AgentSight exports feed the archive, search and profile (242.207792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'generic'
+  - 'agentsview'
+  
+      at TestContext.<anonymous> (file:///Users/sakshamtyagi/agentharness/agent-harness-observability/e2e/trust-integrations.test.mjs:55:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'generic',
+    expected: 'agentsview',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

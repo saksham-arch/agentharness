@@ -1,0 +1,160 @@
+/* TUFFUI look for the whole dashboard (tuffui.com, MIT).
+   Loaded last. The app's own variables are pointed at TUFFUI's tokens so every
+   page, not only the TUFFUI islands, shares one palette, type and depth model:
+   a surface shell holding inset panels, controls raised on top, no borders or glows. */
+
+html:root[data-theme],
+html:root:not([data-theme]) {
+  --bg: var(--background);
+  --sidebar: var(--background);
+  --tile: var(--surface);
+  --surface-2: var(--surface-raised);
+  --input: var(--surface-inset);
+  --hover: color-mix(in oklab, var(--foreground) 6%, transparent);
+  --active: color-mix(in oklab, var(--foreground) 10%, transparent);
+  --line-1: var(--border);
+  --line-2: color-mix(in oklab, var(--foreground) 9%, transparent);
+  --line-3: color-mix(in oklab, var(--foreground) 15%, transparent);
+  --text-1: var(--foreground);
+  --text-2: var(--muted-foreground);
+  --text-3: color-mix(in oklab, var(--muted-foreground) 80%, var(--background));
+  --text-4: color-mix(in oklab, var(--muted-foreground) 55%, var(--background));
+  --accent: var(--brand);
+  --accent-soft: color-mix(in oklab, var(--brand) 16%, transparent);
+  --ok: var(--positive);
+  --warn: var(--warning);
+  --err: var(--negative);
+  --err-soft: color-mix(in oklab, var(--negative) 14%, transparent);
+  --btn: var(--foreground);
+  --btn-text: var(--background);
+  --sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", "SF Mono", ui-monospace, Menlo, monospace;
+  --wb-panel: var(--surface);
+  --chart-grid: color-mix(in oklab, var(--foreground) 7%, transparent);
+  --chart-label: var(--muted-foreground);
+}
+/* Dark is the default; these restate TUFFUI's dark surfaces over the app's older dark overrides. */
+html:root[data-theme="dark"] {
+  --background: oklch(0.155 0 0);
+  --surface: oklch(0.212 0 0);
+  --surface-inset: oklch(0.172 0 0);
+  --surface-raised: oklch(0.265 0 0);
+}
+html:root[data-theme="light"] {
+  --surface: oklch(0.948 0.002 286);
+}
+
+body { font-family: var(--sans); font-feature-settings: "cv11", "ss01"; }
+::selection { background: color-mix(in oklab, var(--brand) 30%, transparent); }
+* { scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--foreground) 18%, transparent) transparent; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+/* Buttons keep the dashboard's own style. */
+
+/* Segmented controls: TUFFUI Segmented. */
+.seg { padding: 3px; gap: 2px; border-radius: 11px; background: var(--surface-inset); }
+.seg > :is(a, button) { height: 26px; padding: 0 10px; border-radius: 8px; font-size: 13px; font-weight: 500; color: var(--muted-foreground); }
+.seg > :is(a, button).on, html:root[data-theme] .seg > :is(a, button).on { background: var(--surface-raised); color: var(--foreground); box-shadow: none; }
+
+/* Cards are TUFFUI shells; anything inside a card that was a card is an inset panel. */
+.card, .card.cult-panel { background: var(--surface); border: 0; border-radius: 18px; box-shadow: none; }
+.card .card, .card .tile { background: var(--surface-inset); border-radius: 12px; }
+.card.plain { background: transparent; box-shadow: inset 0 0 0 1px var(--border); }
+
+/* Fields: TUFFUI TextField. */
+.field, input.field, select.field, textarea.field {
+  border: 0; border-radius: 10px; background: var(--surface-inset);
+  box-shadow: inset 0 0 0 1px var(--border); color: var(--foreground);
+}
+.field:focus { box-shadow: inset 0 0 0 1px var(--ring), 0 0 0 3px color-mix(in oklab, var(--brand) 18%, transparent); outline: 0; }
+
+/* Pills and tags: TUFFUI StatusPill / Tag. */
+.tag, .chip.tag { border-radius: 7px; background: color-mix(in oklab, var(--foreground) 7%, transparent); color: var(--muted-foreground); height: 22px; font-size: 12px; font-weight: 500; }
+.nbadge { border-radius: 7px; font-family: var(--mono); }
+.nbadge.hot { background: color-mix(in oklab, var(--negative) 15%, transparent); color: var(--negative); }
+.livechip { border-radius: 7px; }
+
+/* Menus and the command palette: TUFFUI Menu / Popover surfaces. */
+.menu { border-radius: 14px; background: var(--surface-raised); box-shadow: 0 12px 32px rgba(0, 0, 0, .28); }
+.menu a { border-radius: 8px; }
+.menu a:hover { background: color-mix(in oklab, var(--foreground) 7%, transparent); }
+.pal { background: var(--surface) !important; border: 0 !important; border-radius: 18px !important; box-shadow: 0 24px 64px rgba(0, 0, 0, .4) !important; }
+.pal-item.on { background: var(--surface-raised) !important; border-radius: 10px; }
+.pal-back { backdrop-filter: blur(2px); }
+
+
+/* Code. */
+pre.code, .code { font-family: var(--mono); }
+.card pre.code { background: var(--surface-inset); border-radius: 12px; }
+
+/* Sidebar: quiet, TUFFUI site navigation. */
+.side { background-color: var(--background); }
+.nav a { border-radius: 9px; }
+.nav a.on, .nav a[aria-current="page"] { background: var(--surface-raised); color: var(--foreground); }
+.side-search { border-radius: 10px; background: var(--surface-inset); box-shadow: inset 0 0 0 1px var(--border); }
+
+/* TUFFUI hosts that sit in page flow. */
+.tuff-stack { display: flex; flex-direction: column; gap: 12px; }
+.tuff-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tuff-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; }
+.tuff-section { margin-top: 24px; }
+.tuff-html { display: contents; }
+
+/* Every <kbd> in app markup reads as a TUFFUI Kbd chip. */
+kbd:not(.tuff kbd) { height: 20px; min-width: 20px; padding: 0 4px; border-radius: 6px; background: color-mix(in oklab, var(--foreground) 8%, transparent); box-shadow: none; color: var(--muted-foreground); font: 500 11px/20px var(--sans); font-variant-numeric: tabular-nums; }
+.sevtag-host, .outcome-host, .avatar-host { display: inline-flex; vertical-align: middle; }
+.empty-host { display: block; }
+.meter-host { display: block; min-width: 60px; }
+.agent-cell { display: flex; align-items: center; gap: 10px; }
+.seg-l { display: inline-flex; align-items: center; gap: 6px; }
+.seg-l .n { font: 500 11px var(--mono); color: var(--muted-foreground); }
+.ib-own { display: inline-flex; align-items: center; gap: 6px; }
+.ib-progress { display: inline-flex; align-items: center; gap: 8px; }
+.ib-progress .meter-host { width: 80px; }
+.bud { display: inline-flex; align-items: center; gap: 8px; }
+.bud .meter-host { width: 72px; }
+
+/* TUFFUI charts in page flow: two per row on wide screens, one on narrow. */
+.tchart { display: block; min-width: 0; }
+.tchart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 16px; margin-top: 16px; }
+.tchart-grid > .tchart > * { height: 100%; }
+.charts-section { margin-top: 32px; }
+.charts-section > .sb-head { margin-bottom: 4px; }
+
+/* Lenses: a page's charts grouped by question, one open at a time. */
+.lenses { margin-top: 32px; }
+.lens-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.lens-title { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 220px; }
+.lens-title b { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.lens-title .faint { font-size: 12px; }
+.lens-q { margin: 10px 0 14px; color: var(--muted-foreground); font-size: 13px; }
+.lens-body { display: flex; flex-direction: column; gap: 16px; min-height: 120px; }
+.lens-row { display: grid; grid-template-columns: var(--cols); gap: 16px; align-items: stretch; }
+.lens-row > .tchart > * { height: 100%; }
+.lens-empty { padding: 32px; border-radius: 16px; background: var(--surface); color: var(--muted-foreground); font-size: 13px; text-align: center; }
+@media (max-width: 1100px) { .lens-row { grid-template-columns: minmax(0, 1fr); } }
+
+/* Chat transcript built from TUFFUI conversation parts. */
+.tuff-chat { display: flex; flex-direction: column; gap: 10px; max-width: 860px; }
+.tuff-chat .chat-item { border-radius: 16px; outline: 2px solid transparent; outline-offset: 2px; transition: outline-color 120ms; }
+.tuff-chat .chat-item.sel { outline-color: color-mix(in oklab, var(--brand) 55%, transparent); }
+.tuff-chat .chat-item.user { align-self: flex-end; max-width: 80%; }
+.tuff-chat .chat-item.tool { margin-left: 28px; }
+.tuff-chat .tsubs { margin-left: 56px; display: flex; flex-direction: column; gap: 8px; }
+.tuff-chat .chat-feedback { margin: 4px 0 0 36px; }
+
+/* Loading, live status, and inline meters on the run page. */
+.skel-page { display: flex; flex-direction: column; gap: 20px; }
+.skel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+.run-live { margin: 12px 0 0; max-width: 720px; }
+.run-ctx { margin-top: 10px; max-width: 560px; }
+.eval-pair { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px; margin-top: 16px; }
+@media (max-width: 1100px) { .eval-pair { grid-template-columns: minmax(0, 1fr); } }
+.p-chart { margin-top: 16px; }
+.simbar { display: grid; grid-template-columns: 72px minmax(0, 1fr) 96px; align-items: center; gap: 12px; }
+.checks.tuff-stack { gap: 14px; }
+.runs-mode { display: flex; align-items: center; gap: 12px; margin: 12px 0; }
+.inflight { margin: 0 0 20px; }
+.inflight-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+.inflight-head b { font-size: 13px; font-weight: 600; }
+.tpill, .tavatar { display: inline-flex; vertical-align: middle; }

@@ -1,0 +1,68 @@
+Vercel CLI 60.0.0 (Node.js 26.8.2)
+Deploying agent-harness-observability
+Uploading [--------------------] (0.0B/881.8KB)
+Uploading [=====---------------] (222.6KB/881.8KB)
+Uploading [==========----------] (448.1KB/881.8KB)
+Uploading [===============-----] (662.4KB/881.8KB)
+Uploading [====================] (881.8KB/881.8KB)
+  Inspect         https://vercel.com/saksham-archs-projects/agent-harness-observability/65uv761bPhBU7n8ytP5gZJm2XxYh
+  Production      https://agent-harness-observability-fi9nolzw6-saksham-archs-projects.vercel.app
+Building…
+Building…
+Running build in Washington, D.C., USA (East) – iad1
+Build machine configuration: 2 cores, 8 GB
+Retrieving list of deployment files...
+Previous build caches not available.
+Downloading 477 deployment files...
+Running "vercel build"
+Vercel CLI 68.9.0
+Warning: Detected "engines": { "node": ">=22.15" } in your `package.json` that will automatically upgrade when a new major Node.js Version is released. Learn More: https://vercel.link/node-version
+Installing dependencies...
+npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+added 209 packages in 8s
+21 packages are looking for funding
+run `npm fund` for details
+npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   @parcel/watcher@2.6.0 (install: node scripts/build-from-source.js)
+npm warn install-scripts   esbuild@0.24.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+Build Completed in /vercel/output [10s]
+Deploying outputs...
+Warning: Provided `memory` setting in `vercel.json` is ignored on Active CPU billing. You can safely remove this setting from your configuration. Learn more: https://vercel.com/docs/fluid-compute/pricing
+[2K[1A[2K[G  Production      https://agent-harness-observability-fi9nolzw6-saksham-archs-projects.vercel.app
+Completing…
+▲ Aliased         https://agent-harness-observability.vercel.app
+{
+  "status": "ok",
+  "deployment": {
+    "id": "dpl_65uv761bPhBU7n8ytP5gZJm2XxYh",
+    "url": "https://agent-harness-observability-fi9nolzw6-saksham-archs-projects.vercel.app",
+    "inspectorUrl": "https://vercel.com/saksham-archs-projects/agent-harness-observability/65uv761bPhBU7n8ytP5gZJm2XxYh",
+    "readyState": "READY",
+    "target": "production",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_65uv761bPhBU7n8ytP5gZJm2XxYh",
+    "buildMachine": {
+      "cores": 2,
+      "memory": 8192,
+      "machine": "basic",
+      "selectionType": "fixed",
+      "selectionSource": "plan-default"
+    }
+  },
+  "message": "Deployment agent-harness-observability-fi9nolzw6-saksham-archs-projects.vercel.app ready.",
+  "next": [
+    {
+      "command": "vercel curl https://agent-harness-observability-fi9nolzw6-saksham-archs-projects.vercel.app",
+      "when": "Verify deployment, including when Deployment Protection is enabled"
+    },
+    {
+      "command": "vercel inspect agent-harness-observability-fi9nolzw6-saksham-archs-projects.vercel.app",
+      "when": "Inspect deployment"
+    },
+    {
+      "command": "vercel deploy --prod",
+      "when": "Promote to production"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+"use client";import{a,b,c,d}from"./chunk-UEUJWRDA.js";import"./chunk-WZXF7XRS.js";import"./chunk-6SB7GAGP.js";import"./chunk-6UKGPZ2N.js";import"./chunk-IJFODB7W.js";import"./chunk-DDPBRP6O.js";export{c as Tab,b as TabList,d as TabPanel,a as Tabs};

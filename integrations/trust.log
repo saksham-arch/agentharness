@@ -1,0 +1,34 @@
+✔ release decision requires distinct completed versions with identical graded tasks (676.752458ms)
+✔ OTLP isolates traces and deduplicates repeated deliveries across transports (149.135875ms)
+✔ email masking applies to uploads, file imports and nested live content including attributes (242.7115ms)
+✖ AgentsView and AgentSight exports feed the archive, search and profile (122.15925ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1254.942625
+
+✖ failing tests:
+
+test at e2e/trust-integrations.test.mjs:50:1
+✖ AgentsView and AgentSight exports feed the archive, search and profile (122.15925ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'agentsview'
+  
+      at TestContext.<anonymous> (file:///Users/sakshamtyagi/agentharness/agent-harness-observability/e2e/trust-integrations.test.mjs:55:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'agentsview',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

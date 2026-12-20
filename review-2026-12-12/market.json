@@ -1,0 +1,324 @@
+[
+  {
+    "cat": "Session tools",
+    "name": "AgentsView",
+    "url": "https://github.com/kenn-io/agentsview",
+    "f": "Multi-agent history, session search and usage analytics on the developer’s machine.",
+    "why": "Match search speed. Open directly at a failed action."
+  },
+  {
+    "cat": "Session tools",
+    "name": "AgentMeter",
+    "url": "https://github.com/LyleMi/AgentMeter",
+    "f": "Local costs, timings and tool usage across Codex, Claude Code and DeepSeek Harness.",
+    "why": "Closest source overlap. Measure repeated work per completed task."
+  },
+  {
+    "cat": "Session tools",
+    "name": "Agent Trail",
+    "url": "https://github.com/camtrik/agent-trail",
+    "f": "Coding history with replay and subagent trees.",
+    "why": "Show which child was on the critical path and where it failed."
+  },
+  {
+    "cat": "Session tools",
+    "name": "Agent Sessions",
+    "url": "https://github.com/jazzyalex/agent-sessions",
+    "f": "Native Mac search, session resumption and quota tracking.",
+    "why": "Let a user return to the original session from the event."
+  },
+  {
+    "cat": "Session tools",
+    "name": "AgentSight",
+    "url": "https://github.com/eunomia-bpf/agentsight",
+    "f": "System-level eBPF profiling including repeated calls and delays.",
+    "why": "Mark process evidence separately from transcript inferences."
+  },
+  {
+    "cat": "Session tools",
+    "name": "Agent Observability TUI",
+    "url": "https://github.com/ContractorKeith/agent-observability-tui",
+    "f": "Terminal import, replay and comparison for agent and MCP sessions.",
+    "why": "Offer a CLI summary that links to the same investigation."
+  },
+  {
+    "cat": "Session tools",
+    "name": "Claude Code Hooks Observatory",
+    "url": "https://github.com/disler/claude-code-hooks-multi-agent-observability/",
+    "f": "Hook-driven monitoring of concurrent Claude Code instances.",
+    "why": "Make agent, current action, age and blocker readable without hovering."
+  },
+  {
+    "cat": "Session tools",
+    "name": "ccusage",
+    "url": "https://ccusage.com/guide/codex/",
+    "f": "Local usage reports across coding tools.",
+    "why": "Keep token summaries free. Document differences from provider billing."
+  },
+  {
+    "cat": "Session tools",
+    "name": "Conductor",
+    "url": "https://www.conductor.build/docs/guides/parallel-agents/run-multiple-codex-sessions",
+    "f": "Parallel coding workspaces with diffs, checks and pull requests.",
+    "why": "Deep-link into the worktree and its last check."
+  },
+  {
+    "cat": "Debugging",
+    "name": "Euron Open Agent Debugger",
+    "url": "https://github.com/euron-sde-team/euron-open-agent-debugger",
+    "f": "Self-hosted inspection, failure classification, delegation and recorded replay.",
+    "why": "Closest visual workflow. Compete on a correct diagnosis that becomes a test."
+  },
+  {
+    "cat": "Debugging",
+    "name": "AgentOps",
+    "url": "https://www.agentops.ai/",
+    "f": "Point-in-time replay and event export across agent frameworks.",
+    "why": "Make the first failed result shareable with surrounding state."
+  },
+  {
+    "cat": "Debugging",
+    "name": "LangGraph",
+    "url": "https://docs.langchain.com/oss/python/langgraph/use-time-travel",
+    "f": "Checkpoint replay and branching into different execution paths.",
+    "why": "Distinguish watching a recording from running an alternative."
+  },
+  {
+    "cat": "Debugging",
+    "name": "Pydantic Logfire",
+    "url": "https://pydantic.dev/docs/logfire/observe/agents/",
+    "f": "Agent views discovered through GenAI spans.",
+    "why": "Resolve parent, child and tool boundaries without manual setup."
+  },
+  {
+    "cat": "Debugging",
+    "name": "Traceloop OpenLLMetry",
+    "url": "https://www.traceloop.com/docs/openllmetry/introduction",
+    "f": "Framework and model instrumentation for LLM applications.",
+    "why": "Accept existing instrumentation before asking users to add another SDK."
+  },
+  {
+    "cat": "Evals & tracing",
+    "name": "Braintrust",
+    "url": "https://www.braintrust.dev/articles/turn-llm-production-failures-into-regression-tests",
+    "f": "Production failures become regression records with inputs and expected behavior.",
+    "why": "Make the proposed test editable and preserve the source event through CI."
+  },
+  {
+    "cat": "Evals & tracing",
+    "name": "Langfuse",
+    "url": "https://langfuse.com/docs/evaluation/overview",
+    "f": "Live scores, trace examples, datasets and experiments in one workflow.",
+    "why": "Keep existing dataset IDs when exporting a case."
+  },
+  {
+    "cat": "Evals & tracing",
+    "name": "LangSmith",
+    "url": "https://docs.langchain.com/langsmith/evaluation-types",
+    "f": "Offline datasets and live evaluation of runs.",
+    "why": "Keep observed incidents and evaluation results clearly distinct."
+  },
+  {
+    "cat": "Evals & tracing",
+    "name": "Arize Phoenix",
+    "url": "https://arize.com/docs/phoenix/",
+    "f": "Open-source tracing via OpenTelemetry and OpenInference, plus evaluations.",
+    "why": "Prove multi-trace fidelity with a public compatibility suite."
+  },
+  {
+    "cat": "Evals & tracing",
+    "name": "Opik",
+    "url": "https://www.comet.com/docs/opik/development/optimization-runs/overview",
+    "f": "Agent optimization across multiple prompts, tools and orchestration logic.",
+    "why": "Validate proposed changes against unseen task families."
+  },
+  {
+    "cat": "Evals & tracing",
+    "name": "MLflow",
+    "url": "https://www.mlflow.org/docs/latest/genai/datasets/",
+    "f": "Evaluation datasets include examples drawn from production failures.",
+    "why": "Version the fixture set and the grader with every decision."
+  },
+  {
+    "cat": "Evals & tracing",
+    "name": "Galileo",
+    "url": "https://galileo.ai/webinar/evaluating-multi-agent-systems-with-crewai-galileo",
+    "f": "Action completion, tool selection and latency in multi-agent evaluations.",
+    "why": "Score useful completion separately from tool success."
+  },
+  {
+    "cat": "Evals & tracing",
+    "name": "LangWatch Scenario",
+    "url": "https://scenario-docs.langwatch.ai/",
+    "f": "Simulation-driven agent testing.",
+    "why": "Exercise retry, recovery and escalation branches in isolation."
+  },
+  {
+    "cat": "Evals & tracing",
+    "name": "Promptfoo",
+    "url": "https://www.promptfoo.dev/docs/guides/evaluate-coding-agents/",
+    "f": "CI-oriented evaluation of coding agents using multiple SDKs.",
+    "why": "Export a portable case with expected file and test outcomes."
+  },
+  {
+    "cat": "Evals & tracing",
+    "name": "DeepEval",
+    "url": "https://deepeval.com/docs/metrics-tool-correctness",
+    "f": "Tool selection and calling correctness metrics.",
+    "why": "Check arguments and order alongside final output."
+  },
+  {
+    "cat": "Evals & tracing",
+    "name": "Axiom",
+    "url": "https://axiom.co/changelog/offline-evals-alerting",
+    "f": "Offline evaluation and data availability alerts.",
+    "why": "Alert on missing telemetry before calling a release healthy."
+  },
+  {
+    "cat": "Evals & tracing",
+    "name": "W&B Weave",
+    "url": "https://docs.wandb.ai/ja/weave/guides/integrations/claude_code",
+    "f": "Claude Code integration for viewing traces in Weave.",
+    "why": "Make session ingestion useful within the first minute."
+  },
+  {
+    "cat": "Operations",
+    "name": "Datadog",
+    "url": "https://docs.datadoghq.com/llm_observability/improve/online_experiments/",
+    "f": "Live comparisons between application variants with outcome evaluations.",
+    "why": "Measure recurrence after rollout on comparable tasks."
+  },
+  {
+    "cat": "Operations",
+    "name": "Sentry",
+    "url": "https://sentry.io/changelog/ai-agent-monitoring--open-beta/",
+    "f": "Agent tracing alongside tools and model performance.",
+    "why": "Group incidents and link to the deployment where they started."
+  },
+  {
+    "cat": "Operations",
+    "name": "Honeycomb",
+    "url": "https://www.honeycomb.io/blog/introducing-ai-bubbleup",
+    "f": "BubbleUp identifies distinguishing patterns in a selected population.",
+    "why": "Compare failures with a visible, matched baseline and show denominator."
+  },
+  {
+    "cat": "Operations",
+    "name": "Amazon Bedrock AgentCore",
+    "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-service-provided.html",
+    "f": "Gateway, tool and policy telemetry in CloudWatch.",
+    "why": "Connect each policy decision to the affected run."
+  },
+  {
+    "cat": "Operations",
+    "name": "Microsoft Foundry",
+    "url": "https://learn.microsoft.com/azure/foundry/agents/how-to/register-external-agent",
+    "f": "Registration of externally hosted agents for tracing and evaluation.",
+    "why": "Treat cross-cloud observability as a baseline expectation."
+  },
+  {
+    "cat": "Operations",
+    "name": "Google Gemini Enterprise Agent Platform",
+    "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/observability/overview",
+    "f": "Agent topology, individual monitoring and MCP metrics.",
+    "why": "Explain which handoff matters to this incident."
+  },
+  {
+    "cat": "Tool control",
+    "name": "Portkey",
+    "url": "https://portkey.ai/features/mcp",
+    "f": "MCP authentication, policy enforcement and usage visibility by tool, server and team.",
+    "why": "Explain the policy delta before rollout."
+  },
+  {
+    "cat": "Tool control",
+    "name": "LiteLLM",
+    "url": "https://docs.litellm.ai/docs/mcp_control",
+    "f": "MCP tool filtering by permissions and checks against pinned metadata.",
+    "why": "Diff the tool surface the model could actually see."
+  },
+  {
+    "cat": "Tool control",
+    "name": "Docker MCP Gateway",
+    "url": "https://docs.docker.com/ai/governance/organization/policies/mcp/",
+    "f": "Organization-level rules for MCP servers and tools.",
+    "why": "Show effective access for the selected principal."
+  },
+  {
+    "cat": "Tool control",
+    "name": "Arcade",
+    "url": "https://docs.arcade.dev/en/build/tool-calling/custom-apps/auth-tool-calling",
+    "f": "User authorization for connected tool calls.",
+    "why": "Separate user consent from internal reviewer approval."
+  },
+  {
+    "cat": "Tool control",
+    "name": "Coder Agent Firewall",
+    "url": "https://coder.com/docs/ai-governance/agent-firewall",
+    "f": "Workspace HTTP activity streamed to central audit logs.",
+    "why": "Declare which traffic was actually observed."
+  },
+  {
+    "cat": "Tool control",
+    "name": "Check Point AI Guardrails",
+    "url": "https://docs.lakera.ai/docs/prompt-defense",
+    "f": "Screening tool results and tool descriptions for prompt risks.",
+    "why": "Label where screening happened and what evidence was retained."
+  },
+  {
+    "cat": "Tool control",
+    "name": "Helicone",
+    "url": "https://docs.helicone.ai/getting-started/quick-start",
+    "f": "Model gateway with automatic request logging.",
+    "why": "Correlate provider retries with the corresponding tool decision."
+  },
+  {
+    "cat": "Work evidence",
+    "name": "Entire",
+    "url": "https://entire.io/blog/entire-dispatch-0x0002",
+    "f": "Git-linked checkpoints preserve coding-session context.",
+    "why": "Link commits, test artifacts and changes to the exact decision."
+  },
+  {
+    "cat": "Work evidence",
+    "name": "Agent Trace specification",
+    "url": "https://agent-trace.dev/",
+    "f": "Open format for AI code attribution. A standard, not a commercial rival.",
+    "why": "Support interoperable attribution and indicate confidence."
+  },
+  {
+    "cat": "Work evidence",
+    "name": "DX",
+    "url": "https://getdx.com/whitepaper/DevEx-is-for-humans-AX-is-for-agents/",
+    "f": "Agent experience measurement focused on context quality.",
+    "why": "Track missing context and rework per repository."
+  },
+  {
+    "cat": "Work evidence",
+    "name": "GitHub Copilot",
+    "url": "https://docs.github.com/en/copilot/reference/copilot-usage-metrics/copilot-usage-metrics",
+    "f": "Built-in usage, code generation and impact dashboards.",
+    "why": "Verify outcomes against PRs and checks with consent."
+  },
+  {
+    "cat": "Work evidence",
+    "name": "Claude Code",
+    "url": "https://code.claude.com/docs/en/monitoring-usage",
+    "f": "Native monitoring via OpenTelemetry metrics, events and traces.",
+    "why": "Ingest native signals and explain where history adds detail."
+  },
+  {
+    "cat": "Work evidence",
+    "name": "Codex",
+    "url": "https://developers.openai.com/codex/enterprise/admin-setup/",
+    "f": "Workspace analytics and programmatic reporting for administrators.",
+    "why": "Reconcile aggregate adoption with task-level evidence."
+  },
+  {
+    "cat": "Work evidence",
+    "name": "Cursor analytics",
+    "url": "https://cursor.com/docs/account/teams/analytics",
+    "f": "Code tracking and acceptance metrics across workflows.",
+    "why": "Separate accepted edits from merged and tested work."
+  }
+]

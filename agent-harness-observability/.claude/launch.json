@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "aho-demo", "runtimeExecutable": "node", "runtimeArgs": ["bin/aho.mjs", "serve", "--demo", "--reset", "--port", "7071"], "port": 7071 },
+    { "name": "aho", "runtimeExecutable": "node", "runtimeArgs": ["bin/aho.mjs", "serve", "--port", "7070"], "port": 7070 }
+  ]
+}

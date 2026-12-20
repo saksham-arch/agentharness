@@ -1,0 +1,36 @@
+/*!
+ * Adapted from UImaxxing Terminal Card and Code Diff Card.
+ * © 2026 Yogi Suria. Free to use, modify and ship in products.
+ * Not for republication as a component library or for ML training.
+ * See web-src/UIMAXXING-LICENSE.md.
+ * provenance-mark: uim1-1ea983e5.1ec1d5c0 / uim1-1ea983e5.c49ab643
+ */
+.uim-evidence{--uim-add:var(--ok,#80b876);--uim-del:var(--err,#c8717a);position:relative;min-width:0;overflow:hidden;border:1px solid var(--line-2,#262626);border-radius:10px;background:var(--surface,#0e0e0e);color:var(--text-1,#ededed)}
+.uim-evidence-head{display:flex;align-items:center;gap:10px;min-height:38px;padding:6px 10px;border-bottom:1px solid var(--line-2,#262626);background:rgba(127,127,127,.035);flex-wrap:wrap}
+.uim-evidence-head strong{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:500}
+.uim-evidence-count{font-size:11px;font-variant-numeric:tabular-nums;color:var(--text-3,#929292)}
+.uim-evidence-actions{display:flex;gap:4px;margin-left:auto}
+.uim-evidence button{appearance:none;min-height:28px;padding:3px 7px;border:1px solid transparent;border-radius:5px;background:none;color:var(--text-2,#b8b8b8);font:inherit;font-size:11px;cursor:pointer;animation:none;transition:none;transform:none;filter:none}
+.uim-evidence button:hover,.uim-evidence button[aria-pressed="true"]{background:rgba(127,127,127,.1);color:var(--text-1,#ededed)}
+.uim-evidence button:focus-visible,.uim-evidence-body:focus-visible{outline:2px solid var(--accent,#6d8dff);outline-offset:-2px}
+.uim-evidence-body{max-height:420px;overflow:auto;overscroll-behavior:contain;padding:8px 0;font:12px/1.65 var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);tab-size:4}
+.uim-evidence-line{display:grid;grid-template-columns:46px minmax(max-content,1fr);min-width:max-content;min-height:20px}
+.uim-evidence.is-diff .uim-evidence-line{grid-template-columns:42px 42px 18px minmax(max-content,1fr)}
+.uim-evidence-number{padding:0 10px 0 4px;text-align:right;color:var(--text-3,#929292);user-select:none;font-variant-numeric:tabular-nums}
+.uim-evidence-sign{text-align:center;user-select:none}
+.uim-evidence-line code{display:block;padding:0 12px 0 4px;background:none;color:inherit;border:0;border-radius:0;font:inherit;white-space:pre;overflow:visible}
+.uim-evidence.is-wrapped .uim-evidence-line{min-width:0;grid-template-columns:46px minmax(0,1fr)}
+.uim-evidence.is-wrapped.is-diff .uim-evidence-line{grid-template-columns:42px 42px 18px minmax(0,1fr)}
+.uim-evidence.is-wrapped code{white-space:pre-wrap;overflow-wrap:anywhere}
+.uim-evidence .is-added{background:color-mix(in srgb,var(--uim-add) 13%,transparent)}
+.uim-evidence .is-removed{background:color-mix(in srgb,var(--uim-del) 13%,transparent)}
+.uim-evidence .is-added .uim-evidence-sign,.uim-evidence-added{color:var(--uim-add)}
+.uim-evidence .is-removed .uim-evidence-sign,.uim-evidence-removed{color:var(--uim-del)}
+.uim-evidence .is-hunk{color:var(--accent,#8ea8ff);background:rgba(127,127,127,.05)}
+.uim-evidence .is-meta{color:var(--text-3,#929292)}
+.uim-evidence-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:30px;padding:4px 10px;border-top:1px solid var(--line-2,#262626);font-size:11px;color:var(--text-3,#929292);font-variant-numeric:tabular-nums}
+.uim-evidence-foot button{margin-left:auto}
+.uim-evidence button[hidden]{display:none}
+.uim-evidence.is-expanded{position:fixed;inset:16px;z-index:1400;display:flex;flex-direction:column;background:var(--surface,#141414);box-shadow:0 8px 48px #0008}
+.uim-evidence.is-expanded .uim-evidence-body{flex:1;max-height:none;min-height:0}
+@media(max-width:600px){.uim-evidence.is-expanded{inset:8px}.uim-evidence-head{gap:6px}.uim-evidence-actions{gap:2px}.uim-evidence.is-diff .uim-evidence-line{grid-template-columns:32px 32px 14px minmax(max-content,1fr)}.uim-evidence.is-wrapped.is-diff .uim-evidence-line{grid-template-columns:32px 32px 14px minmax(0,1fr)}}

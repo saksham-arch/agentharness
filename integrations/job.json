@@ -1,0 +1,1 @@
+{"algorithm":"MetaPromptOptimizer","model":"openai/gpt-4o-mini","trials":2,"metric":"exact","name":"test","system":"Answer briefly","examples":[{"input":"One plus one","expected_output":"2"}]}

@@ -1,0 +1,19 @@
+# Default operating policy for agent harnesses.
+# Plain-English intents are expanded by the policy compiler into precise rules;
+# run `aho policy compile policies/default.policy` to see exactly what they become.
+
+policy "default-harness-safety"
+
+# High-level operating rules (compiled to constraints)
+Never run destructive shell commands
+Never write outside the workspace
+Never leak secrets or credentials
+Block network exfiltration
+Stop runaway loops after 150 tool calls per turn
+Keep the budget under $10 per thread
+
+# Precise rules
+allowlist default [github.com, api.github.com, docs.python.org, pypi.org, registry.npmjs.org, developer.mozilla.org, api.deepseek.com]
+require approval for tool @network when args.url not in allowlist default because "Network access outside the allowlist"
+warn tool @shell when args.command matches /\bsudo\b/ because "sudo inside an agent sandbox"
+limit tool_calls per thread to 2000 for tool @shell

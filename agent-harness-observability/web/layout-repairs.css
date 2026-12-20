@@ -1,0 +1,75 @@
+/* Preserve the palette and Cult UI texture while constraining component geometry. */
+.side { --texture-ink:color-mix(in srgb,var(--text-1) 5%,transparent); background-image:linear-gradient(180deg,color-mix(in srgb,var(--text-1) 3%,transparent),transparent 45%),repeating-linear-gradient(45deg,transparent 0 2px,var(--texture-ink) 2px 4px),repeating-linear-gradient(-45deg,transparent 0 2px,var(--texture-ink) 2px 4px),url('/grain.svg'); }
+.details[hidden] { display:none!important; }
+.details { overflow-x:hidden; }
+.insp-body, .insp-sec { min-width:0; }
+.insp-body h2 { overflow-wrap:anywhere; }
+/* Native component roots must not inherit page grids or row sizing. */
+.tuff section[aria-label], .tuff section:has([role="tree"]) { display:block; min-width:0; width:100%; margin:0; }
+.tuff [role="tree"] { width:100%; min-width:0; overflow-x:auto; }
+.tuff section:has([role="tree"]) > p { width:auto; max-width:none; white-space:normal; overflow-wrap:normal; }
+.ov-axis { height:30px; }
+.ov-axis .ticks span { white-space:nowrap; line-height:20px; }
+.ov-span { height:12px; margin-top:-6px; }
+.ov-span:hover { filter:brightness(1.25); outline:1px solid var(--text-2); outline-offset:2px; }
+.trace-scale { gap:6px; flex-wrap:wrap; }
+.trace-scale .btn { white-space:nowrap; }
+@media(max-width:1100px) { .frame.with-details .details { position:fixed; inset:0 0 0 auto; width:min(420px,100vw); z-index:50; box-shadow:-12px 0 32px #0005; } }
+@media(max-width:700px) { .ov-axis .ticks span:nth-child(2),.ov-axis .ticks span:nth-child(4) { display:none; } .trace-scale { align-items:center; } }
+/* Reuse the project's Cult UI TextureButton treatment for trace controls. */
+.trace-scale :is(.btn,.icon-btn), .trace-scale .cult-segmented {
+ background-image:linear-gradient(to bottom,color-mix(in srgb,var(--surface-2) 95%,transparent),var(--surface));
+ box-shadow:inset 0 1px 0 color-mix(in srgb,var(--text-1) 10%,transparent),0 1px 2px #0003;
+ border:1px solid var(--line-2);
+}
+.trace-scale [aria-pressed="true"] { outline:1px solid var(--text-2); outline-offset:1px; }
+.trace-playback { display:block; }
+.trace-transport { position:relative; flex-wrap:wrap; gap:8px; }
+.trace-transport > .search { margin-left:auto; min-width:150px; max-width:240px; }
+.trace-view { position:relative; }
+.trace-view > summary { list-style:none; cursor:pointer; }
+.trace-view > summary::-webkit-details-marker { display:none; }
+.trace-view-menu { position:absolute; right:0; top:calc(100% + 6px); z-index:25; min-width:240px; display:flex; flex-direction:column; align-items:stretch; gap:8px; padding:12px; border:1px solid var(--line-2); border-radius:10px; background:var(--surface); box-shadow:0 12px 32px #0006; }
+.trace-view-menu .tgl { justify-content:flex-start; }
+.trace-view-menu > label { display:flex; gap:8px; align-items:center; }
+.trace-view-menu > .icon-btn { width:100%; }
+.trace-view-menu > [data-nav="first"]::after { content:'First event'; }
+.trace-view-menu > [data-nav="last"]::after { content:'Last event'; }
+.reliability-table td,.reliability-table th { padding:10px 14px; white-space:nowrap; }
+#trace-range:not(:empty) { padding:4px 8px; border-radius:5px; background:var(--hover); color:var(--text-1); }
+@media(max-width:600px) { .trace-transport > .search { order:2; flex:1; max-width:none; } .trace-view-menu { max-width:calc(100vw - 48px); } }
+/* Gauges are always visible within the same compact comparison rows. */
+.reliability-gauge { display:block; width:96px; height:62px; flex:none; }
+.reliability-table td { padding-top:2px; padding-bottom:2px; font-size:12px; }
+.reliability-table td:first-child { white-space:normal; overflow-wrap:anywhere; }
+/* One bounded scroll surface on desktop; natural document scrolling on phones. */
+html, body { max-width:100%; overscroll-behavior-x:none; }
+.frame { width:100%; max-width:100%; height:100dvh; }
+.center { overscroll-behavior:contain; overflow-x:hidden; overflow-y:auto; }
+.page, .lens-body, .lens-row, .tchart, .tuff-block { min-width:0; max-width:100%; }
+.cult-table-scroll { max-width:100%; min-width:0; overflow-x:auto; overscroll-behavior-x:contain; }
+@media(max-width:700px) {
+ .frame { height:auto; min-height:100dvh; }
+ .center { overflow:visible; }
+ .lens-row { grid-template-columns:minmax(0,1fr); }
+}
+@media(max-width:1200px) { .ib { grid-template-columns:92px minmax(0,1fr) 96px; } }
+@media(max-width:700px) {
+ .ib { grid-template-columns:76px minmax(0,1fr); gap:6px 10px; }
+ .ib > .ib-r { grid-column:2; justify-content:flex-start; min-width:0; white-space:normal; }
+ .ib-main,.ib-meta,.ib-col,.inbox { min-width:0; }
+ .share-cap,.ib-head,.lens-head,.page-head { flex-wrap:wrap; }
+ .ipanel { min-width:0; }
+}
+@media(min-width:701px) { html,body { height:100%; overflow:hidden; } }
+@media(max-width:700px) {
+ html,body { height:auto; min-height:100%; overflow-x:clip; }
+ .page.wide,.page:not(.wide) { padding-left:12px; padding-right:12px; }
+ .page > .page-toolbar,.page:not(.wide) > .page-head,.page:not(.wide) > .crumbs + .page-head { margin-left:-12px; margin-right:-12px; padding-left:12px; padding-right:12px; }
+}
+
+/* Global table rules must not expand chart tables intended only for screen readers. */
+.sr-only { position:absolute!important; width:1px!important; height:1px!important; max-width:1px!important; max-height:1px!important; padding:0!important; margin:-1px!important; overflow:hidden!important; clip:rect(0,0,0,0)!important; clip-path:inset(50%)!important; white-space:nowrap!important; border:0!important; }
+@media(min-width:701px) { body { position:fixed; inset:0; width:100%; } }
+.sr-only { min-width:0!important; min-height:0!important; }
+table.sr-only { display:block!important; table-layout:fixed!important; contain:strict; }

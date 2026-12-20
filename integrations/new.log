@@ -1,0 +1,23 @@
+✔ review queue masks corrections, rejects concurrent updates, and flags changed inputs (162.0715ms)
+✔ invalid span clocks return 400 and string token counters remain numeric (115.733833ms)
+✖ workbench density, exports, navigation and integrated session workflows (18982.891125ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19236.690375
+
+✖ failing tests:
+
+test at e2e/ui.test.mjs:10:37
+✖ workbench density, exports, navigation and integrated session workflows (18982.891125ms)
+  locator.waitFor: Timeout 6000ms exceeded.
+  Call log:
+  [2m  - waiting for locator('iframe[title="AgentSight recorded sessions"]').contentFrame().getByText('AgentSight · recorded snapshot') to be visible[22m
+  
+      at TestContext.<anonymous> (/Users/sakshamtyagi/agentharness/agent-harness-observability/e2e/ui.test.mjs:228:58) {
+    name: 'TimeoutError'
+  }

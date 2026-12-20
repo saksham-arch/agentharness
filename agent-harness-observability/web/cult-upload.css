@@ -1,0 +1,34 @@
+/* HaloDropzone / HaloProgress geometry adapted from Cult UI, MIT. */
+.cult-upload {display:grid;gap:12px;margin-top:20px;min-width:0}
+.cult-upload-controls {display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cult-upload-controls .field {min-width:150px;max-width:100%}
+.cult-dropzone {appearance:none;width:100%;min-height:136px;padding:24px 20px;display:flex;align-items:center;justify-content:center;gap:16px;border:1px dashed var(--line-2,var(--line-1));border-radius:16px;background:var(--surface);color:var(--text-1);font:inherit;cursor:pointer;text-align:left;box-shadow:inset 0 1px 0 rgb(255 255 255 / 3%)}
+.cult-dropzone-icon {display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border:1px solid var(--line-1);border-radius:10px;background:var(--bg);color:var(--text-2)}
+.cult-dropzone-copy {display:grid;gap:6px;min-width:0}
+.cult-dropzone-copy strong {font-weight:500;font-size:14px;line-height:1.4}
+.cult-dropzone-copy small {color:var(--text-3);font-size:12px;line-height:1.5}
+.cult-dropzone.is-dragging {border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.cult-dropzone:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+.cult-dropzone:disabled {opacity:.5;cursor:not-allowed}
+.cult-dropzone[aria-busy="true"] {cursor:progress}
+.cult-upload-error {color:var(--err);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.cult-upload-error:empty {display:none}
+.cult-queue {display:grid;gap:12px;margin-top:16px}
+.cult-queue .toolbar {margin:0;gap:8px;flex-wrap:wrap}
+.cult-progress {display:flex;align-items:center;gap:12px;width:100%;min-width:0}
+.cult-progress-track {position:relative;flex:1;min-width:0;height:8px;overflow:hidden;border:1px solid var(--line-1);border-radius:999px;background:var(--surface-2);box-shadow:inset 0 1px 0 rgb(255 255 255 / 4%)}
+.cult-progress-fill {position:absolute;inset:0;border-radius:inherit;background:var(--accent);transform-origin:left center}
+.cult-progress.has-errors .cult-progress-fill {background:var(--warn)}
+.cult-progress-value {font:11px var(--mono,monospace);color:var(--text-3);font-variant-numeric:tabular-nums;min-width:4ch;text-align:right}
+.cult-queue .upload-table {max-height:420px;overflow:auto;border:1px solid var(--line-1);border-radius:12px}
+.cult-queue .upload-table table {margin:0}
+.cult-queue .upload-table td {vertical-align:middle}
+.cult-file {display:flex;align-items:center;gap:10px;min-width:0}
+.cult-file-badge {display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:8px;border:1px solid var(--line-1);background:var(--surface);font:9px var(--mono,monospace);color:var(--text-3)}
+.cult-file-details {display:grid;gap:3px;min-width:0}
+.cult-file-details .upload-path {display:block;max-width:360px}
+.cult-file-details small {color:var(--text-3);font-size:10px;font-variant-numeric:tabular-nums}
+.cult-upload-status[data-state="failed"] {color:var(--err)}
+.cult-upload-status[data-state="uploading"] {color:var(--accent)}
+.cult-file-progress {min-width:110px;margin-top:6px}
+@media(max-width:600px){.cult-dropzone{padding:20px 16px;min-height:120px}.cult-dropzone-icon{display:none}.cult-upload-controls .field{flex:1}.cult-file-details .upload-path{max-width:190px}}

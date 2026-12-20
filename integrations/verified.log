@@ -1,0 +1,124 @@
+✔ the demo workspace boots with seeded runs, approvals and a live policy (5718.676834ms)
+✔ roles decide what each member can change (12.011625ms)
+✔ identity-aware policy: contractors cannot run shell, large refunds wait for a second person (20.7115ms)
+✔ approvals enforce role and separation of duties, and the decision reaches the run (32.01175ms)
+✔ strict enforce mode refuses a policy it cannot enforce; valid changes are versioned and roll back (34.827167ms)
+✔ policy activity reports which live rules fired and on whom (14.536375ms)
+✔ issues get an owner and a lifecycle, and every change is audited (18.36025ms)
+✔ chain optimizer: verify before apply, held-out check, versioned override, revert (68.85175ms)
+✔ removing a tool no recorded run calls is checked as safe and saves tokens (26.730083ms)
+✔ ingest: a run sent over the API and over OTLP is stored and diagnosed (75.937667ms)
+✔ the demo keeps external integrations disconnected and imports turned off (9.140458ms)
+✔ bar-list rows retain their datum, formatter and native keyboard activation (3.94325ms)
+✔ scatter and bubble clicks return the complete datum rather than a scalar or MouseEvent (0.448875ms)
+✔ hover inspection does not alter chart marks or dim unrelated Sankey records (0.742542ms)
+✔ eval gate exits 1 for a held candidate and 0 for one that can ship (5279.585167ms)
+✔ the pre-tool hook blocks a destructive command with exit 2 and lets a safe one through (843.093125ms)
+✔ MCP gateway: hides tools the employee may never call, blocks denied calls locally, records the session (1455.065083ms)
+✔ MCP gateway: held calls wait for approval and are not run when nobody approves (3388.160417ms)
+✔ MCP gateway: serves verified chain overrides in tools/list (1333.528708ms)
+✔ MCP gateway fails closed when no policy can be loaded (681.457709ms)
+Large trace browser workflow ms: 6615
+✔ large trace pages, raw inspector, debugger controls and evidence work in the browser (13458.65975ms)
+✔ evidence links exact events, rejects invented references and detects replaced evidence (57.152709ms)
+✔ breakpoints stop side effects until a single step or resume; failures pause the next call (84.184417ms)
+✔ canonical attribution preserves original metadata and survives restart (32.149833ms)
+✔ safe replay rejects tool and model mismatches and compares changed results (2.628667ms)
+✔ hosted workspaces persist across instances, isolate data, reject stale writes and assemble uploads (128.186208ms)
+✔ large traces have bounded summaries, full event inspection and paged graphs (345.07975ms)
+✔ folder import detects formats and skips unrelated data without creating runs (50.376541ms)
+✔ relative folders isolate fallback IDs; repeated and older native sessions do not overwrite (19.974917ms)
+✔ gzip and concatenated Zstandard frames decode fully and corrupt compressed files fail (15.41625ms)
+✔ batch queue serializes files, pauses between files and retries only failures (24.9045ms)
+✔ hosted binary chunking preserves Unicode and relative paths without reading the whole file (34.379375ms)
+{"route":"/api/auth/create","error":"Vercel Blob: Failed to fetch blob: 400 Bad Request"}
+{"route":"/api/auth/create","error":"Vercel Blob: Failed to fetch blob: 400 Bad Request"}
+✔ when storage is refused, create explains it, Try demo opens a read-only shared demo, and logout leaves it (3024.674792ms)
+✔ real mode is empty by default; auth protects reads, writes, stream and scopes without actor spoofing (498.115291ms)
+✔ real website Import and Upload buttons work behind browser authentication (7082.956458ms)
+✔ Codex uses structured tool status and does not treat successful stderr examples as failures (4.631375ms)
+✔ Codex keeps an unfinished turn open, records cancellation and extracts image-prefixed prompts (1.256833ms)
+✔ Codex does not charge repeated cumulative usage twice and records compaction (0.766166ms)
+✔ Claude completion needs an assistant stop reason; a later user request reopens it (1.343667ms)
+✔ Antigravity imports trajectory steps, decoded arguments, results and compaction without inventing completion or usage (1.39ms)
+✔ Antigravity discovery imports one journal per conversation and rejects opaque files (30.002084ms)
+✔ DSH completed earlier turns cannot hide an unfinished final turn (1.769083ms)
+✔ duplicate imports retain the newest copy and reimports retain source timestamps (17.45025ms)
+✔ diagnoses refresh after same-length event replacement and when a run becomes idle (33.751041ms)
+✔ System tab: shape, work strip, map with a clickable part, loops, recovery and lessons that link to events (23041.79525ms)
+✔ Trajectory rows carry the markers the analysis found (1898.238208ms)
+✔ Compare runs explains how the two runs worked differently (1232.9435ms)
+✔ Evals: the release candidate is flagged for working worse, separately from the gate (1207.21075ms)
+✔ Guard shows what the run reached and flags the write outside the project (13223.440167ms)
+✔ Optimize and Work profile show learning across runs, and the System tab holds up on a phone (47097.593458ms)
+✔ a run teaches what it touched, how it validated and what went wrong (564.978125ms)
+✔ lessons aggregate across runs by harness, file and command (27.554583ms)
+✔ the same work recorded by Claude Code and by Codex teaches the same lessons (88.097541ms)
+✔ a release can be compared on behaviour, and the CLI fails a strict check when it got worse (1529.63075ms)
+✔ aho run confines the agent to the broker and records every decision (1248.882167ms)
+✔ aho run refuses a monitor-mode policy instead of running unenforced (144.917167ms)
+✔ default hosted workspace is empty and demo workspaces have independent persisted data (4089.802583ms)
+✔ hosted demo stays live across warm and cold reads, keeps its owner, and accepts real imports (1527.798042ms)
+✔ graph paging around a late event returns its node and complete parent chain (9.394375ms)
+✔ graph selection also covers messages, state and orphan results (2.510042ms)
+✔ recent runs never retain titles from another workspace or deleted runs (1.197708ms)
+✔ 3D trace places ordered records in semantic lanes and parent depth (1.162375ms)
+✔ metric bars cannot inherit page header layout and compact sidebar keeps complete names (4.934291ms)
+✔ the demo registry has the support tools, a reviewed v2 of get_order and per-version numbers (1282.699125ms)
+✔ a new tool goes draft → checks → tests → eval → review by someone else → production → rollback (55.089333ms)
+✔ a recorded call becomes a test case, and what-if answers without a model key (5.113375ms)
+✔ transport advances beyond page edges and ends without repeating the last event (0.762833ms)
+✔ error navigation searches full filtered sequence and does not silently choose the same step (0.159916ms)
+✔ step axis remains usable with multi-day idle gaps; clock view retains elapsed time (0.268041ms)
+✔ timeline aggregation bounds DOM work and retains error and record ranges (7.291333ms)
+✔ focus ranges use step or clock semantics explicitly (0.174459ms)
+✔ zoom stays anchored and pan retains its width at both trace boundaries (0.704875ms)
+✔ bound transport buttons change the shared event, URL, counter and disabled states (9.637375ms)
+✔ playback advances asynchronously and pause cancels the scheduled next event (2.5145ms)
+✔ release decision requires distinct completed versions with identical graded tasks (594.856666ms)
+✔ OTLP isolates traces and deduplicates repeated deliveries across transports (133.72775ms)
+✔ email masking applies to uploads, file imports and nested live content including attributes (127.685917ms)
+✔ AgentsView and AgentSight exports feed the archive, search and profile (126.979667ms)
+✔ review queue masks corrections, rejects concurrent updates, and flags changed inputs (131.447959ms)
+✔ invalid span clocks return 400 and string token counters remain numeric (118.728583ms)
+✔ home: the inbox leads with paused agents, j moves the selection, the panel acts on it (10764.085167ms)
+✔ home: an issue can be taken and its next step opens the right place (10760.087583ms)
+✔ agent chain: check on held-out decisions, then apply on estimate (13484.998834ms)
+✔ roles: a Viewer sees the same pages but cannot change anything (4849.462875ms)
+✔ ⌘K finds pages, agents and runs with typo tolerance (2945.934083ms)
+✔ runs: search narrows the list and a row opens the run debugger with the rail folded (3904.693791ms)
+✔ every main page renders without errors (12082.9395ms)
+✔ Enter never approves: decisions need a deliberate click (6366.513209ms)
+✔ navigating faster than pages load always ends on the page in the address bar (4437.239917ms)
+✔ work profile reuses charts and opens exact event evidence in the run inspector (3695.234666ms)
+✖ workbench density, exports, navigation and integrated session workflows (17851.843084ms)
+✔ landscape fills the content width, keeps scroll, and opens a trace from the keyboard (6325.518041ms)
+✔ work profile filters identity, counts evidence and distinguishes agent results from human performance (52.24775ms)
+✔ work topics exclude injected summaries, internal reviews, automation and linked delegated messages (9.228416ms)
+✔ create a tool, see checks while editing, save a version and add a test case (10134.957333ms)
+✔ get_order: compare versions, run tests against production, release a draft to eval (10266.97075ms)
+✔ the debugger shows what the agent knew and asks what-if with a registered version (1935.086167ms)
+ℹ tests 97
+ℹ suites 0
+ℹ pass 96
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 270601.457417
+
+✖ failing tests:
+
+test at e2e/ui.test.mjs:10:37
+✖ workbench density, exports, navigation and integrated session workflows (17851.843084ms)
+  locator.click: Timeout 4500ms exceeded.
+  Call log:
+  [2m  - waiting for getByRole('radio', { name: 'Activity & cost', exact: true })[22m
+  [2m    - locator resolved to <button role="radio" type="button" tabindex="-1" data-value="usage" aria-checked="false" class="relative h-full rounded-full font-medium transition-[color,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] disabled:opacity-40 px-3 text-[0.8125rem] text-muted-foreground hover:text-foreground">…</button>[22m
+  [2m  - attempting click action[22m
+  [2m    - waiting for element to be visible, enabled and stable[22m
+  
+      at tab (/Users/sakshamtyagi/agentharness/agent-harness-observability/e2e/ui.test.mjs:207:60)
+      at TestContext.<anonymous> (/Users/sakshamtyagi/agentharness/agent-harness-observability/e2e/ui.test.mjs:208:8) {
+    name: 'TimeoutError'
+  }

@@ -1,0 +1,25 @@
+✖ workbench density, exports, navigation and integrated session workflows (34429.087ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 47507.026208
+
+✖ failing tests:
+
+test at e2e/ui.test.mjs:10:37
+✖ workbench density, exports, navigation and integrated session workflows (34429.087ms)
+  Error: locator.waitFor: Error: strict mode violation: getByText('Recorded sessions') resolved to 2 elements:
+      1) <b>Recorded sessions</b> aka getByText('Recorded sessions', { exact: true })
+      2) <div class="mt-0.5 truncate text-[11px] text-slate-400">inactive recorded sessions</div> aka getByText('inactive recorded sessions')
+  
+  Call log:
+  [2m  - waiting for locator('iframe[title="Recorded sessions"]').contentFrame().getByText('Recorded sessions') to be visible[22m
+  
+      at file:///Users/sakshamtyagi/agentharness/agent-harness-observability/e2e/ui.test.mjs:247:85
+      at async TestContext.<anonymous> (file:///Users/sakshamtyagi/agentharness/agent-harness-observability/e2e/ui.test.mjs:247:2)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)

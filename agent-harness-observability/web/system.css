@@ -1,0 +1,41 @@
+/* System tab: run shape strip, system map, lessons. */
+.system-tab { display: grid; gap: 16px; }
+.sys-sentence { font-size: 15px; line-height: 22px; margin: 0 0 4px; color: var(--text-1, inherit); max-width: 90ch; }
+.sys-strip { display: block; width: 100%; height: 42px; margin-top: 12px; }
+.sys-strip rect:hover { opacity: .7; }
+.sys-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 12px; }
+.sys-legend i, .sys-lessons > li > i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; vertical-align: 0; }
+.sys-lessons { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 12px; }
+.sys-lessons > li { display: grid; grid-template-columns: 14px minmax(0, 1fr); align-items: start; }
+.sys-lessons > li > i { margin-top: 7px; }
+.sys-lessons .small { color: var(--text-2, inherit); margin-top: 2px; overflow-wrap: anywhere; }
+.sys-refs { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 4px; font-size: 12px; }
+.sys-map { display: block; width: 100%; height: auto; min-width: 640px; }
+#sys-map { overflow-x: auto; }
+.sys-col { font-size: 12px; fill: var(--text-3); }
+.sys-edges path { fill: none; stroke: var(--text-3); opacity: .22; }
+.sys-edges path.hot { stroke: var(--accent); opacity: .8; }
+.sys-node { cursor: pointer; outline: none; }
+.sys-node .bg { fill: var(--bg); stroke: var(--line-2); }
+.sys-node:hover .bg, .sys-node:focus-visible .bg { stroke: var(--line-3); }
+.sys-node.on .bg { stroke: var(--accent); stroke-width: 1.5; }
+.sys-node .lbl { font-size: 12px; fill: currentColor; font-family: var(--mono); }
+.sys-node .num { font-size: 11px; fill: var(--text-3); font-variant-numeric: tabular-nums; }
+.sys-detail { margin-top: 12px; border-top: 1px solid var(--line-1); padding-top: 12px; }
+.sys-detail-head { margin-bottom: 8px; }
+.sys-detail .kv { grid-template-columns: 90px minmax(0, 1fr); }
+.sys-h3 { font-size: 13px; font-weight: 500; margin: 16px 0 4px; }
+/* Trajectory markers from run learning */
+.lmarks { display: inline-flex; gap: 4px; margin-left: 8px; vertical-align: 1px; }
+.lmark { font-size: 11px; line-height: 16px; padding: 0 6px; border-radius: 4px; background: var(--hover); color: var(--text-2); text-decoration: none; white-space: nowrap; }
+.lmark.warn { color: var(--warn); background: color-mix(in srgb, var(--warn) 12%, transparent); }
+.lmark.bad { color: var(--err); background: var(--err-soft); }
+.lmark.ok { color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, transparent); }
+.lmark:hover { text-decoration: underline; }
+.cmp-strips { display: grid; gap: 6px; margin: 4px 0 12px; }
+.sys-strip.mini { height: 14px; margin: 0; }
+.waste-bars { display: grid; gap: 6px; margin-top: 8px; }
+.waste-row { display: grid; grid-template-columns: 140px minmax(0, 1fr) 80px 180px; align-items: center; gap: 12px; font-size: 13px; }
+.waste-bar { height: 8px; background: var(--hover); border-radius: 4px; overflow: hidden; }
+.waste-bar i { display: block; height: 100%; background: var(--warn); }
+@media (max-width: 640px) { .waste-row { grid-template-columns: 1fr 60px; } .waste-row .waste-bar, .waste-row > span:last-child { display: none; } }

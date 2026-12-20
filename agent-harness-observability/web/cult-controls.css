@@ -1,0 +1,86 @@
+/*!
+ * Native control adapters from Cult UI HaloInput, HaloButton,
+ * HaloSearchInput and HaloSegmented. https://cult-ui.com
+ * Copyright (c) 2023 Jordan-Gilliam
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+ * of the Software, and to permit persons to whom the Software is furnished to do
+ * so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ *
+ * Retains the concentric rims, inset highlights and selected segment surface.
+ * Uses the app's native controls and handlers. Omits moving gradients, shaders,
+ * text animation, blur and animated selection indicators.
+ */
+:root{--cult-highlight:rgba(255,255,255,.65);--cult-shadow:rgba(0,0,0,.035);--cult-focus:color-mix(in srgb,var(--accent) 28%,transparent)}
+:root[data-theme="dark"]{--cult-highlight:rgba(255,255,255,.06);--cult-shadow:rgba(0,0,0,.18)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--cult-highlight:rgba(255,255,255,.06);--cult-shadow:rgba(0,0,0,.18)}}
+
+/* HaloButton: compact native button, stationary border and inset highlight. */
+:is(.btn,.cult-button){display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:0;height:32px;min-height:32px;padding:0 12px;border:1px solid var(--line-2);border-radius:10px;background:linear-gradient(180deg,color-mix(in srgb,var(--input) 97%,var(--text-1)),var(--input));color:var(--text-1);box-shadow:inset 0 1px 0 var(--cult-highlight),0 1px 2px var(--cult-shadow);font-family:var(--sans);font-size:13px;font-weight:500;line-height:1.2;white-space:nowrap;text-decoration:none;touch-action:manipulation;animation:none;transition:none;transform:none;filter:none;cursor:pointer}
+:is(.btn,.cult-button):is(:hover,:active){transform:none;filter:none;animation:none;transition:none}
+@media(hover:hover){:is(.btn,.cult-button):hover:not(:disabled):not([aria-disabled="true"]){border-color:var(--line-3);background:var(--hover)}}
+:is(.btn,.cult-button):focus-visible{outline:2px solid var(--accent);outline-offset:2px;box-shadow:0 0 0 4px var(--cult-focus)}
+:is(.btn,.cult-button).primary{background:var(--btn);border-color:var(--btn);color:var(--btn-text)}
+:is(.btn,.cult-button).primary:hover:not(:disabled){background:var(--btn-hover);border-color:var(--btn-hover);color:var(--btn-text)}
+:is(.btn,.cult-button).ghost{background:transparent;box-shadow:none;color:var(--text-2)}
+:is(.btn,.cult-button).danger,:is(.btn,.cult-button).danger-solid{color:var(--err)}
+:is(.btn,.cult-button).danger-solid{border-color:var(--err)}
+:is(.btn,.cult-button).sm{height:28px;min-height:28px;padding:0 9px;font-size:12px;border-radius:8px}
+:is(.btn,.cult-button):disabled{opacity:.5;cursor:not-allowed;pointer-events:auto;box-shadow:none}
+:is(.btn,.cult-button)[aria-disabled="true"]{opacity:.5;cursor:not-allowed;pointer-events:none;box-shadow:none}
+:is(.btn,.cult-button)[aria-busy="true"]{cursor:progress}
+
+/* HaloInput: existing inputs keep their native selection, validation and type. */
+:is(input.field,select.field,textarea.field,input.cult-input,select.cult-input,textarea.cult-input){min-width:0;max-width:100%;min-height:32px;padding:6px 10px;border:1px solid color-mix(in srgb,var(--line-2) 90%,var(--accent));border-radius:10px;background:var(--input);color:var(--text-1);box-shadow:inset 0 1px 0 var(--cult-highlight),0 1px 2px var(--cult-shadow);font-size:13px;line-height:1.4;animation:none;transition:none;transform:none;filter:none}
+:is(input.field,select.field,input.cult-input,select.cult-input){height:32px}
+:is(textarea.field,textarea.cult-input){height:auto;min-height:72px;resize:vertical}
+:is(input.field,textarea.field,input.cult-input,textarea.cult-input)::placeholder{color:var(--text-3);opacity:1}
+:is(input.field,select.field,textarea.field,input.cult-input,select.cult-input,textarea.cult-input):focus{border-color:var(--accent);outline:2px solid var(--cult-focus);outline-offset:1px}
+:is(input.field,select.field,textarea.field,input.cult-input,select.cult-input,textarea.cult-input):focus-visible{outline-color:var(--accent);outline-width:2px;outline-offset:2px}
+:is(.field,.cult-input)[aria-invalid="true"],:is(.field,.cult-input):user-invalid{border-color:var(--err)}
+:is(.field,.cult-input)[aria-invalid="true"]:focus,:is(.field,.cult-input):user-invalid:focus{outline-color:color-mix(in srgb,var(--err) 65%,transparent)}
+:is(.field,.cult-input):disabled{opacity:.55;cursor:not-allowed;background:var(--surface);box-shadow:none}
+:is(input.field,textarea.field,input.cult-input,textarea.cult-input)[readonly]{color:var(--text-2);background:var(--surface)}
+
+/* HaloSearchInput: grouped input shell without shader, overlay or moving rim. */
+:is(.search,.cult-search){display:flex;align-items:center;gap:8px;min-width:0;max-width:100%;height:32px;min-height:32px;padding:0 10px;border:1px solid var(--line-2);border-radius:10px;background:var(--input);color:var(--text-3);box-shadow:inset 0 1px 0 var(--cult-highlight),0 1px 2px var(--cult-shadow);animation:none;transition:none;transform:none;filter:none}
+:is(.search,.cult-search):focus-within{border-color:var(--accent);outline:2px solid var(--cult-focus);outline-offset:1px}
+:is(.search,.cult-search)>input{flex:1;min-width:0;width:100%;height:100%;padding:0;border:0;border-radius:inherit;background:transparent;color:var(--text-1);box-shadow:none;font:13px var(--sans);outline:none}
+:is(.search,.cult-search)>input::placeholder{color:var(--text-3);opacity:1}
+:is(.search,.cult-search):has(>input[aria-invalid="true"]){border-color:var(--err)}
+:is(.search,.cult-search):has(>input:disabled){opacity:.55;cursor:not-allowed}
+.cult-search-clear{flex:none;min-width:26px;min-height:26px;padding:2px;border:0;border-radius:6px;background:var(--surface);color:var(--text-2);font:12px var(--sans);touch-action:manipulation;cursor:pointer;animation:none;transition:none;transform:none}
+.cult-search-clear:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+
+/* HaloSegmented: active item is the surface, with no floating indicator layer. */
+:is(.seg,.cult-segmented){display:inline-flex;align-items:center;gap:2px;max-width:100%;padding:3px;border:1px solid var(--line-2);border-radius:11px;background:var(--surface);box-shadow:inset 0 1px 0 var(--cult-highlight);overflow-x:auto;animation:none;transition:none}
+:is(.seg,.cult-segmented)>:is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-shrink:0;height:28px;min-height:28px;padding:0 10px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--text-2);box-shadow:none;font:500 12px/1.2 var(--sans);white-space:nowrap;text-decoration:none;touch-action:manipulation;animation:none;transition:none;transform:none;filter:none}
+:is(.seg,.cult-segmented)>:is(button,a):is(.on,[aria-selected="true"],[aria-pressed="true"],[data-state="on"]){border-color:var(--line-2);background:linear-gradient(180deg,var(--input),color-mix(in srgb,var(--input) 92%,var(--surface-2)));color:var(--text-1);box-shadow:inset 0 1px 0 var(--cult-highlight),0 1px 2px var(--cult-shadow)}
+:is(.seg,.cult-segmented)>:is(button,a):is(:hover,:active){transform:none;animation:none;transition:none;filter:none}
+:is(.seg,.cult-segmented)>:is(button,a):focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+:is(.seg,.cult-segmented)>button:disabled{opacity:.45;cursor:not-allowed}
+:is(.seg,.cult-segmented)>[aria-disabled="true"]{opacity:.45;pointer-events:none}
+
+@media(pointer:coarse){
+  :is(.btn,.cult-button),:is(.btn,.cult-button).sm,:is(input.field,select.field,input.cult-input,select.cult-input),:is(.search,.cult-search){min-height:44px}
+  :is(.seg,.cult-segmented)>:is(button,a){min-height:40px;min-width:44px}
+  .cult-search-clear{min-width:36px;min-height:36px}
+}
+@media(forced-colors:active){
+  :is(.btn,.cult-button,.field,.cult-input,.search,.cult-search,.seg,.cult-segmented){border:1px solid ButtonText;box-shadow:none}
+  :is(.seg,.cult-segmented)>:is(.on,[aria-selected="true"],[aria-pressed="true"]){border-color:Highlight;color:Highlight}
+}

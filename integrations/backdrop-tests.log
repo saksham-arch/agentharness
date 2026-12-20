@@ -1,0 +1,11 @@
+✔ every main page renders without errors (9398.335166ms)
+✔ workbench density, exports, navigation and integrated session workflows (30232.203458ms)
+✔ the landscape spans the viewport behind the app without blocking scrolling (910.124041ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 40892.426667
