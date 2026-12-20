@@ -333,3 +333,76 @@ test('the landscape spans the viewport behind the app without blocking scrolling
  assert.equal(await page.locator('.shore-light,.pixel-foot').count(),0)
  assert.deepEqual(errors,[])
 })
+
+test('hosted sample opens directly, charts drill down and private login stays accessible',{skip,timeout:120000},async()=>{
+ const {default:handler}=await import('../api/index.js')
+ const page=await browser.newPage({viewport:{width:1360,height:882},reducedMotion:'reduce'})
+ const errors=[]
+ page.on('pageerror',err=>errors.push(err.message))
+ let cookie=''
+ // Serve the real serverless handler over the test server's static app.
+ await page.route('**/api/**',async route=>{
+  const req=route.request(),url=new URL(req.url())
+  const out={status:200,headers:{}}
+  const res={setHeader(k,v){if(k==='set-cookie'){
+    const demo=[].concat(v).find(x=>x.startsWith('aho_demo='))
+    if(demo)cookie=demo.split(';')[0]
+   }else out.headers[k]=v},status(n){out.status=n;return this},send(value){out.body=value},end(){}}
+  await handler({method:req.method(),url:url.pathname+url.search,headers:{cookie,host:url.host},body:req.postData()},res)
+  await route.fulfill(out)
+ })
+ const snap=async name=>{
+   await page.evaluate(()=>document.fonts.ready)
+   if(process.env.AHO_LAYOUT_SHOTS)await page.screenshot({path:process.env.AHO_LAYOUT_SHOTS+'/'+name+'.png',animations:'disabled'})
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name+' overflow')
+ }
+ await page.goto(s.url+'/#/')
+ const tiles=page.locator('.signal-strip button')
+ await tiles.nth(3).waitFor()
+ await page.waitForSelector('.demo-access')
+ await snap('overview')
+ await tiles.nth(2).click()
+ await page.waitForSelector('#signal-inspect [role=img]')
+ await page.locator('.signal-deck').evaluate(el=>el.scrollIntoView({block:'center'}))
+ await snap('spend')
+ await page.locator('#signal-inspect .signal-head button').click()
+ await page.goto(s.url+'/#/run/dev-0-1/harness?sel=1')
+ await page.waitForSelector('#selected-call')
+ await snap('harness')
+ await page.locator('#call-plot [role=group][tabindex="0"]').press('End')
+ assert.match(await page.locator('#selected-call').getAttribute('href'),/trajectory\?sel=\d+/)
+ await page.goto(s.url+'/#/archive?mode=queue')
+ await page.waitForSelector('#dataset:enabled')
+ await snap('reviews')
+ await page.goto(s.url+'/#/archive?mode=usage')
+ await page.waitForSelector('#matches [role=img]')
+ await snap('activity')
+ await page.setViewportSize({width:390,height:844})
+ await snap('activity-phone')
+ await page.goto(s.url+'/#/')
+ await tiles.nth(3).waitFor()
+ await snap('overview-phone')
+ await page.locator('.demo-access').click()
+ await page.waitForSelector('#workspace-login')
+ assert.deepEqual(errors,[])
+})
+
+test('Inspect opens a recorded span and preserves the event in debugger links',{skip,timeout:90000},async()=>{
+ const {page,errors}=await open('#/run/dev-0-1/inspect')
+ const first=page.locator('.call-track').first()
+ await first.waitFor()
+ const seq=await first.getAttribute('data-inspect-event')
+ const shot=async name=>{if(process.env.AHO_LAYOUT_SHOTS)await page.screenshot({path:process.env.AHO_LAYOUT_SHOTS+'/'+name+'.png',animations:'disabled'})}
+ await shot('inspect')
+ await first.click()
+ const debug=page.locator('#inspect-payload a[href*="/debugger?"]')
+ await debug.waitFor()
+ assert.equal(await debug.getAttribute('href'),'#/run/dev-0-1/debugger?sel='+seq)
+ await page.locator('[data-payload-close]').click()
+ await page.setViewportSize({width:390,height:844})
+ await first.evaluate(el=>el.scrollIntoView({block:'center'}))
+ await shot('inspect-phone')
+ await page.locator('[data-inspect-pane=performance]').click()
+ await page.waitForSelector('.inspect-waterfall')
+ assert.deepEqual(errors,[])
+})

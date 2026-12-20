@@ -1,3 +1,4 @@
+import {fleetSignals} from './signal-charts.js'
 // Home: one inbox for everything that needs a person, ranked by what blocks work right now.
 //
 // Who opens this page and what they need first:
@@ -181,6 +182,7 @@ export async function renderOverview() {
     ${inFlight(rows)}
     <div class="sumline">${summary.map((x) => `<a href="#" class="si ${x.tone}" ${x.attr ?? ''}><span class="si-l">${x.label}</span><span class="si-v">${x.value}</span><span class="si-s">${esc(x.sub)}</span></a>`).join('')}</div>
 
+    ${fleetSignals(rows)}
     <section class="inbox">
       <div class="ib-col">
         <div class="ib-head">

@@ -49,8 +49,8 @@ function renderSide() {
     <div class="side-scroll"><nav class="nav" aria-label="Main navigation">${NAV.map(([group, items]) => `<div class="nav-label">${group}</div>${items.map(([k, href, ic, label]) => `<a href="${href}" aria-label="${label}" title="${label}" ${active === k ? 'aria-current="page"' : ''} class="${active === k ? 'on' : ''}">${icon(ic)}<span>${label}</span>${badge[k] ?? ''}</a>`).join('')}`).join('')}</nav>
     ${S.recent.length ? `<div class="nav-label">Recent runs</div><div class="recent">${S.recent.slice(0, 5).map((r) => `<a class="run-row ${route.run === r.id ? 'on' : ''}" href="#/run/${enc(r.id)}" ${route.run === r.id ? 'aria-current="page"' : ''} aria-label="${esc(r.title)}">${statusDot(r.status)}<span class="t">${esc(r.title)}</span></a>`).join('')}</div>` : ''}
     </div><div class="side-foot">
-      <button class="actor" id="actor-btn" aria-haspopup="true" title="${S.fleet?.mode === 'demo' ? 'Demo role simulation' : S.fleet?.hosted ? 'Sign out' : 'Workspace access'}">${avatar(me?.name ?? '?', 'sm')}<span class="actor-text"><b>${esc(me?.name ?? '')}</b><span>${esc(me?.role ?? '')}</span></span>${icon('chevDown')}</button>
-      <div class="row" style="gap:4px">${S.fleet?.hosted ? '<span class="livechip" title="Private workspace">Hosted</span>' : `<span class="livechip ${S.live ? 'on' : ''}" title="${S.live ? 'New events appear automatically' : 'Reconnecting to the live stream'}">${S.live ? 'Live' : 'Offline'}</span>`}
+      <button class="actor" id="actor-btn" aria-haspopup="true" title="${S.fleet?.sharedDemo ? 'Leave the demo and open a workspace' : S.fleet?.mode === 'demo' ? 'Demo role simulation' : S.fleet?.hosted ? 'Sign out' : 'Workspace access'}">${avatar(me?.name ?? '?', 'sm')}<span class="actor-text"><b>${esc(me?.name ?? '')}</b><span>${esc(me?.role ?? '')}</span></span>${icon('chevDown')}</button>
+      <div class="row" style="gap:4px">${S.fleet?.sharedDemo ? '<span class="livechip">Sample fleet</span>' : S.fleet?.hosted ? '<span class="livechip" title="Private workspace">Hosted</span>' : `<span class="livechip ${S.live ? 'on' : ''}" title="${S.live ? 'New events appear automatically' : 'Reconnecting to the live stream'}">${S.live ? 'Live' : 'Offline'}</span>`}
         <button class="icon-btn sm" id="theme" title="Switch to ${currentTheme() === 'dark' ? 'light' : 'dark'} theme" aria-label="Toggle theme">${icon(currentTheme() === 'dark' ? 'sun' : 'moon')}</button></div>
     </div>`
   $('#theme', side).onclick = toggleTheme
@@ -61,7 +61,13 @@ function renderSide() {
   }))
   $('#pal-open', side).onclick = openPalette
   $('#actor-btn', side).onclick = async (e) => {
-    if (S.fleet?.mode !== 'demo') { if (S.fleet?.hosted) { await fetch('/api/auth/logout', {method:'POST'}); location.reload() } else toast('Local workspace owner'); return }
+    if(S.fleet?.sharedDemo){
+      const res=await fetch('/api/auth/logout',{method:'POST'})
+      if(res.ok)location.assign('/?login=1')
+      else toast('Could not leave the demo. Try again.','err')
+      return
+    }
+    if (S.fleet?.mode !== 'demo') { if (S.fleet?.hosted) { await fetch('/api/auth/logout', {method:'POST'}); location.assign('/?login=1') } else toast('Local workspace owner'); return }
     e.stopPropagation()
     $$('.menu').forEach((m) => m.remove())
     const s = await get('/api/settings')

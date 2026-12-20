@@ -1,3 +1,4 @@
+import {trialCharts} from './signal-charts.js'
 import {modelCharts, sessionCharts, historyChart, activityCharts, toolCharts, resourceCharts, evaluationCharts} from './archive-charts.js'
 import { $, esc, enc, fmtN, fmtMs, icon, get, S, toast, tuff, pill, api, currentTheme } from './lib.js'
 import {downloadJson} from './workflow-utils.js'
@@ -41,11 +42,11 @@ async function search(desk,q,valid){
  const unique=k=>[...new Set(S.fleet.threads.map(r=>r[k]).filter(Boolean))].sort().map(v=>[v,v])
  desk.innerHTML=` <div class="instrument-bar archive-nav">${tabs([['sessions','Sessions'],['edits','Recent edits'],['usage','Activity & cost'],['tools','Tool health'],['queue','Review queue']],mode,v=>{mode=v;refresh()})}<span class="sub">UTC · all environments</span></div><form class="archive-form" id="lookup"><div class="search-row"><label class="search wide">${icon('search')}<input name="q" aria-label="Search session content" placeholder="Words, &quot;exact phrase&quot; or -exclude" value="${safe(q.q||'')}"></label>
  <button class="btn primary">Search</button><button type="button" class="btn" id="clear-search">Clear</button><button type="button" class="btn" id="save-search">Save search</button><select class="field" aria-label="Saved searches" id="saved"><option value="">Saved searches</option></select></div>
- <div class="instrument-bar"><select class="field" aria-label="Project" name="project">${options([['','All projects'],...unique('project')],q.project)}</select>
+ <details ${['project','source','from','to','failed','role','tool'].some(k=>q[k])?'open':''}><summary>Filters</summary><div class="instrument-bar"><select class="field" aria-label="Project" name="project">${options([['','All projects'],...unique('project')],q.project)}</select>
  <select class="field" aria-label="Source" name="source">${options([['','All sources'],...unique('source')],q.source)}</select>
  <select class="field" aria-label="Event type" name="role">${options([['','Any event'],['message.user','User'],['message.assistant','Assistant'],['tool.call','Tool input'],['tool.result','Tool output']],q.role)}</select>
  <label>From <input class="field" name="from" type="date" value="${safe(q.from||'')}"></label><label>To <input class="field" name="to" type="date" value="${safe(q.to||'')}"></label><label><input type="checkbox" name="failed" value="1" ${q.failed==='1'?'checked':''}> Failures</label>
- <input type="hidden" name="tool" value="${safe(q.tool||'')}"><span id="tool-tag"></span></div></form>
+ <input type="hidden" name="tool" value="${safe(q.tool||'')}"><span id="tool-tag"></span></div></details></form>
 <div id="matches" aria-live="polite"></div>${tools}`
  const form=$('#lookup'),out=$('#matches')
  const saveKey='aho-search:'+S.recentWorkspace+':'+S.me?.actor?.id
@@ -79,7 +80,7 @@ async function search(desk,q,valid){
    history.replaceState(null,'','#/archive?'+params)
    if(mode==='queue'){
      out.innerHTML=''
-     try{await review(out,()=>valid()&&req===version)}catch(e){out.textContent=e.message}
+     try{await review(out,()=>valid()&&req===version,q.pick)}catch(e){out.textContent=e.message}
      return
    }
    params.set('offset',offset)
@@ -104,7 +105,7 @@ async function search(desk,q,valid){
      <pre>${safe(m.excerpt)}</pre><div class="instrument-bar"><a class="btn primary" href="${link(m.id,m.seq)}">Open ${m.seq==null?'trace':'event #'+safe(m.seq)}</a><a class="btn" href="#/profile/${enc(m.id)}">Profile</a><a class="btn" href="#/run/${enc(m.id)}/system">System</a><button class="btn" id="add-review">Review</button><a class="btn" href="#/studio?session=${enc(m.id)}">Test</a>${m.source==='agentsview'&&m.id.startsWith('av:')?localArchive(m.id):''}</div>
      <div class="num-line">${fmtN(m.stats.toolCalls)} calls · ${fmtN(m.stats.toolErrors)} errors · ${fmtMs(m.stats.durationMs)} · ${cash(m.stats.costUsd)}</div>`
      $('#add-review').onclick=async()=>{
-       try{await queue({ids:[m.id]});if(valid())location.hash='#/archive?mode=queue'}catch(e){toast(e.message,'err')}
+       try{await queue({ids:[m.id]});if(valid())location.hash='#/archive?mode=queue&pick='+enc(m.id)}catch(e){toast(e.message,'err')}
      }
    }
    rows.forEach((b,i)=>{b.onclick=()=>select(ordered[i]);b.onkeydown=e=>{
@@ -244,6 +245,10 @@ async function profile(desk,id,valid,local=null){
 async function studio(desk,valid,query){
  const suites=await get('/api/evals')
  const sessions=S.fleet.threads,runs=sessions.filter(t=>t.source==='opik')
+ if(S.fleet.sharedDemo){
+   const history=[.55,.7,.65,.8,.85,.75,.95,.9].map((score,i)=>({score,cost:[.12,.15,.09,.11,.16,.08,.13,.1][i]}))
+   runs.push({id:'example-01',title:'Example · Delivery policy',example:{history,initial_score:.55,score:.95,llm_calls:160,llm_cost_total:.94,metric_name:'Exact match',initial_prompt:'Answer delivery questions.',prompt:'Check the delivery policy. Answer Yes or No. If the address is missing, answer No.',details:{synthetic:true,cases:20}}})
+ }
  const methods=['MetaPromptOptimizer','GepaOptimizer','EvolutionaryOptimizer','HierarchicalReflectiveOptimizer','FewShotBayesianOptimizer']
  const candidates=suites.flatMap(s=>s.versions.map(v=>({...v,suite:s.suite}))).sort((a,b)=>b.pass/b.runs-a.pass/a.runs)
  const key='aho-experiments:'+S.recentWorkspace+':'+S.me?.actor?.id
@@ -519,12 +524,12 @@ async function studio(desk,valid,query){
  report.onchange=async()=>{
    const id=report.value
    if(!id){report.hidden=true;historyPanel.innerHTML=panel('No results yet','Import an optimization result to compare prompts and inspect trials.');return}
-   const {opik:r}=await get('/api/profile/'+enc(id))
+   const r=runs.find(t=>t.id===id)?.example??(await get('/api/profile/'+enc(id))).opik
    if(!valid()||report.value!==id)return
    const dump=x=>'<pre>'+safe(JSON.stringify(x,null,2))+'</pre>'
    historyPanel.innerHTML=strip([['Initial score',safe(r.initial_score)],['Best score',safe(r.score)],['Model calls',safe(r.llm_calls)],['Cost',r.llm_cost_total==null?'—':cash(r.llm_cost_total)]])+
-    '<div class="studio-layout">'+panel('Initial prompt',dump(r.initial_prompt))+panel('Selected prompt',dump(r.prompt))+'</div>'+
-    panel('Trial history · '+r.metric_name,(Array.isArray(r.history)?r.history:[]).map((x,i)=>'<details><summary>Round '+(i+1)+' · '+safe(x.score??x.best_score??'Inspect trials')+'</summary>'+dump(x)+'</details>').join('')||'No trial history reported')+panel('Run details',dump(r.details))
+    trialCharts(r)+'<div class="studio-layout">'+panel('Initial prompt',dump(r.initial_prompt))+panel('Selected prompt',dump(r.prompt))+'</div>'+
+    panel('Trial history · '+r.metric_name,(Array.isArray(r.history)?r.history:[]).map((x,i)=>'<details><summary>Round '+(i+1)+' · '+safe(x.score??x.best_score??'Inspect trials')+'</summary>'+dump(x)+'</details>').join('')||'No trial history reported')+'<details><summary>Run details</summary>'+dump(r.details)+'</details>'
  }
  await report.onchange()
 }
@@ -582,7 +587,11 @@ function toolStats(out,r,stats,form){
 const queueKey=()=> 'aho-demo-reviews:'+S.recentWorkspace
 async function queue(body){
  if(!S.fleet.sharedDemo)return body?api('POST','/api/reviews',body):get('/api/reviews')
- let rows=JSON.parse(sessionStorage.getItem(queueKey())||'[]')
+ let rows=JSON.parse(sessionStorage.getItem(queueKey())||'null')
+ if(!rows){
+   rows=await get('/api/reviews')
+   sessionStorage.setItem(queueKey(),JSON.stringify(rows))
+ }
  if(!body)return rows
  if(body.ids){
    for(const id of new Set(body.ids)){
@@ -596,7 +605,7 @@ async function queue(body){
  return rows
 }
 const examplesFrom=rows=>rows.filter(r=>!r.stale&&r.input.trim()&&r.expected?.trim()&&['pass','fail'].includes(r.verdict)).map(r=>({input:r.input,expected_output:r.expected}))
-async function review(out,valid){
+async function review(out,valid,pick){
  let rows=await queue()
  if(!valid())return
  function draw(selected){
@@ -635,7 +644,7 @@ async function review(out,valid){
     $('#dequeue').onclick=()=>save('pending',true)
   }
   for(const b of out.querySelectorAll('[data-result]'))b.onclick=()=>select(ordered[+b.dataset.result])
-  select(ordered.find(x=>x.id===selected)||ordered[0])
+  select(ordered.find(x=>x.id===(selected??pick))||ordered[0])
  }
  draw()
 }

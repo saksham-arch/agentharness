@@ -1,3 +1,4 @@
+import {callInspector} from './signal-charts.js'
 import { confirmAction } from './lib.js'
 import { renderRunCharts } from './run-charts.js'
 import { tuff, emptyState } from './lib.js'
@@ -250,7 +251,7 @@ export async function runView(route) {
   setDetails(false)
   renderRunShell()
   await renderTab()
-  renderInspector()
+  if(R.tab!=='inspect')renderInspector()
 }
 
 export async function refreshRun() {
@@ -266,7 +267,7 @@ export async function refreshRun() {
   Object.assign(R, { t, events, dx, h, approvals, row: S.fleet?.threads.find((x) => x.id === R.id) ?? R.row, recs: buildRecords(events), flags: buildFlags(dx) })
   renderRunShell()
   await renderTab()
-  renderInspector()
+  if(R.tab!=='inspect')renderInspector()
   center.scrollTop = scroll
 }
 
@@ -422,7 +423,7 @@ export async function renderTab() {
   stopPlay()
   const el = $('#view')
   if (!el) return
-  const fn = { inspect: el => renderInspection(el, R, { onSelect: seq => { const record=R.recs.find(r=>r.type!=='turn'&&r.events.some(event=>event.seq===seq));if(record)selectRec(record.i,{scroll:false}) } }), debugger: el => renderDebugger(el, R), system: el => renderSystem(el, R), chat: tabChat, trajectory: tabTrajectory, harness: tabHarness, graph: tabGraph, diagnosis: tabDiagnosis, guard: tabGuard, recovery: tabRecovery, forecast: tabForecast, charts: el => renderRunCharts(el, R) }[R.tab]
+  const fn = { inspect: el => renderInspection(el, R, { onSelect: seq => { const record=R.recs.find(r=>r.type!=='turn'&&r.events.some(event=>event.seq===seq));if(record)selectRec(record.i,{scroll:false,inspect:false}) } }), debugger: el => renderDebugger(el, R), system: el => renderSystem(el, R), chat: tabChat, trajectory: tabTrajectory, harness: tabHarness, graph: tabGraph, diagnosis: tabDiagnosis, guard: tabGuard, recovery: tabRecovery, forecast: tabForecast, charts: el => renderRunCharts(el, R) }[R.tab]
   await fn(el)
 }
 
@@ -645,7 +646,7 @@ function updateCounter() {
   const cursor=$('#ov-cursor');if(cursor){const domain=timelineDomain(R.recs,R.axis,R.zoom);cursor.hidden=!selected||!domain.records.some(r=>r.i===selected.i);if(!cursor.hidden)cursor.style.left=`calc(8px + (100% - 16px) * ${domain.percent(domain.value(selected))/100})`}
   $$('.run-head .tabs-line a').forEach(a=>{const url=new URL(a.href);if(R.sel!=null)url.hash=url.hash.split('?')[0]+`?sel=${R.sel}`;else url.hash=url.hash.split('?')[0];a.href=url.href})
 }
-async function selectRec(i,{scroll=true}={}) {
+async function selectRec(i,{scroll=true,inspect=true}={}) {
   const r=R?.recs[i];if(!r)return
   R.sel=r.seq;R.selectedIndex=r.i;R.followSelection=true
   const reveal=!matchesFilter(r)||(!R.show.calls&&r.type==='subtool')
@@ -658,7 +659,7 @@ async function selectRec(i,{scroll=true}={}) {
   $$('.ov-span').forEach(span=>span.classList.toggle('cur',timelineLane(r)===Number(span.dataset.lane)&&i>=Number(span.dataset.first)&&i<=Number(span.dataset.last)))
   $$('.chat [data-i]').forEach(node=>node.classList.toggle('sel',Number(node.dataset.i)===i))
   if(scroll)($(`#lrows tr[data-i="${i}"]`)??$(`.chat [data-i="${i}"]`))?.scrollIntoView({block:'nearest'})
-  updateCounter();dispatchEvent(new CustomEvent('aho:select-event',{detail:{threadId:R.id,seq:r.seq}}));await renderInspector()
+  updateCounter();dispatchEvent(new CustomEvent('aho:select-event',{detail:{threadId:R.id,seq:r.seq}}));if(inspect)await renderInspector()
 }
 function clearSelection(){stopPlay();R.sel=null;R.selectedIndex=null;dispatchEvent(new CustomEvent('aho:select-event',{detail:{threadId:R.id,seq:null}}));{const q=new URLSearchParams(location.hash.split('?')[1]??'');q.delete('sel');history.replaceState(null,'',`#/run/${enc(R.id)}/${R.tab}${q.size?'?'+q:''}`)};$$('#lrows tr.rec.sel,.chat .sel,.ov-span.cur').forEach(node=>node.classList.remove('sel','cur'));updateCounter();renderInspector()}
 function navRec(direction){const vis=visibleRecs().filter(r=>r.type!=='turn'),next=navigationTarget(vis,selectedRec()?.i,direction,isFlagged);if(next)selectRec(next.i);return next}
@@ -936,14 +937,14 @@ function tabChat(el) {
 function contextChart(h) {
   const pts = h.context
   if (pts.length < 2) return '<p class="small faint">Context usage unavailable</p>'
-  const W = 640, H = 160, pad = 32
+  const W = 640, H = 180, pad = 72
   const win = h.config.contextWindow ?? Math.max(...pts.map((p) => p.used))
   const maxY = Math.max(win, ...pts.map((p) => p.used))
   const X = (i) => pad + (i / (pts.length - 1)) * (W - pad - 8)
-  const Y = (v) => H - 20 - (v / maxY) * (H - 32)
+  const Y = (v) => H - 20 - (v / maxY) * (H - 46)
   const path = pts.map((p, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(p.used).toFixed(1)}`).join('')
   const comps = h.compactions.map((c) => { const i = pts.findIndex((p) => p.seq > c.seq); return i < 0 ? null : X(i) }).filter((x) => x != null)
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="height:180px">
+  return `<svg class="context-growth" viewBox="0 0 ${W} ${H}" width="100%" style="height:180px">
     ${[0, 0.5, 1].map((f) => `<line x1="${pad}" x2="${W - 8}" y1="${Y(maxY * f)}" y2="${Y(maxY * f)}" stroke="var(--line-1)"/><text x="${pad - 6}" y="${Y(maxY * f) + 4}" text-anchor="end">${fmtN(Math.round(maxY * f))}</text>`).join('')}
     ${h.config.contextWindow ? `<line x1="${pad}" x2="${W - 8}" y1="${Y(win)}" y2="${Y(win)}" stroke="var(--err)" stroke-dasharray="4 4" opacity=".6"/><text x="${W - 8}" y="${Y(win) - 6}" text-anchor="end">window ${fmtN(win)}</text>` : ''}
     ${comps.map((x) => `<line x1="${x}" x2="${x}" y1="12" y2="${H - 20}" stroke="var(--text-4)" stroke-dasharray="2 3"/>`).join('')}
@@ -986,6 +987,7 @@ function tabHarness(el) {
         ${kv('Origin', esc(c.origin ?? ''))}${kv('Delegation depth', c.depth ? String(c.depth) : '')}${kv('Model calls', `<span class="mono">${h.llm.calls} · p50 ${fmtMs(h.llm.p50Ms)}${h.llm.p50TtftMs ? ` · TTFT ${fmtMs(h.llm.p50TtftMs)}` : ''}</span>`)}
       </div></div>
     </div>
+    ${callInspector(R)}
     ${costBreakdown()}
     <div class="card" style="margin-top:16px"><div class="row"><h2 style="margin:0">Tools used</h2><span class="spacer"></span><span class="small faint">${h.tools.length} tools · ${h.tools.reduce((s, t) => s + t.calls, 0)} calls</span></div>
       

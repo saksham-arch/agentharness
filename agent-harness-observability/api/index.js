@@ -13,7 +13,10 @@ async function sharedDemo() {
   if (!demoCore) demoCore = (async () => {
     const { Core } = await import('../src/core.mjs'), { ensureDemo } = await import('../src/demo/enterprise.mjs')
     const core = new Core({ dir: fs.mkdtempSync(path.join(os.tmpdir(), 'aho-shared-demo-')), mode: 'demo' })
-    ensureDemo(core); return core
+    ensureDemo(core)
+    const {seedShowcase}=await import('../src/demo/showcase.mjs')
+    seedShowcase(core)
+    return core
   })().catch(e => { demoCore = null; throw e })
   return demoCore
 }
@@ -35,12 +38,18 @@ export default async function handler(req,res) {
       if(!['GET','HEAD'].includes(method)&&!READ_ONLY_POST.test(pathname))return send(403,{error:'The shared demo is read-only. Create a workspace to make changes.'})
       if(pathname==='/api/stream'){res.status(204).end();return}
       const out=await route(await sharedDemo(),method,url,body,req.headers)
-      if(pathname==='/api/fleet'&&out.body){out.body.hosted=true;out.body.sharedDemo=true}
+      if(pathname==='/api/fleet'&&out.body){out.body.hosted=true;out.body.sharedDemo=true;out.body.workspaceId='shared-demo-v2'}
       return send(out.status,out.body)
     }
     if(pathname==='/api/auth/session'&&method==='GET'&&inDemo)return send(200,{hosted:true,authenticated:true,sharedDemo:true})
-    if(pathname==='/api/auth/demo'&&method==='POST'){await sharedDemo();res.setHeader('set-cookie',[demoCookie(true),cookie('')]);return send(200,{authenticated:true,sharedDemo:true})}
+    if(pathname==='/api/auth/demo'&&method==='POST'){
+      if(/(?:^|;\s*)aho_workspace=aho_[a-f0-9]{64}(?:;|$)/.test(req.headers.cookie??''))return send(409,{error:'A private workspace is already open.'})
+      await sharedDemo()
+      res.setHeader('set-cookie',demoCookie(true))
+      return send(200,{authenticated:true,sharedDemo:true})
+    }
     if(pathname==='/api/auth/logout'&&method==='POST'&&inDemo){res.setHeader('set-cookie',[demoCookie(false),cookie('')]);return send(200,{authenticated:false})}
+    if(pathname==='/api/auth/session'&&method==='GET'&&!req.headers.authorization&&!/(?:^|;\s*)aho_workspace=/.test(req.headers.cookie??''))return send(200,{hosted:true,authenticated:false})
     if(!process.env.BLOB_READ_WRITE_TOKEN&&!process.env.BLOB_STORE_ID)return send(503,{error:'Workspace storage is unavailable. Try the demo.',storage:false})
     let key=req.headers.authorization?.replace(/^Bearer /i,'')??req.headers.cookie?.match(/(?:^|;\s*)aho_workspace=(aho_[a-f0-9]{64})(?:;|$)/)?.[1]
     if(pathname==='/api/auth/session'&&method==='GET')return send(200,{hosted:true,authenticated:validKey(key)&&await store.exists(key)})

@@ -21,6 +21,10 @@ test('when storage is refused, create explains it, Try demo opens a read-only sh
   assert.deepEqual((await call('GET', '/api/auth/session')).body, { hosted: true, authenticated: true, sharedDemo: true })
   const fleet = await call('GET', '/api/fleet')
   assert.equal(fleet.status, 200); assert.equal(fleet.body.sharedDemo, true)
+  assert.equal(fleet.body.threads.filter(t=>t.project==='delivery-desk').length,36)
+  const reviews=(await call('GET','/api/reviews')).body
+  assert.equal(reviews.length,6)
+  assert.equal(reviews.filter(r=>r.expected&&r.output&&r.input&&!r.stale).length,4)
   const learn = await call('GET', '/api/learn/compare', undefined, '&suite=coding-tasks&base=v1.8.0&head=v1.9.0-rc1')
   assert.equal(learn.status, 200, JSON.stringify(learn.body)); assert.ok(learn.body.worse.length > 0, 'the demo includes the coding-agent release story')
   assert.equal((await call('POST', '/api/compare', { a: 'eval-dev-v1.8.0-0', b: 'eval-dev-v1.9.0-rc1-0' })).status, 200, 'read-only POSTs still work')
@@ -28,4 +32,6 @@ test('when storage is refused, create explains it, Try demo opens a read-only sh
   assert.equal(write.status, 403); assert.match(write.body.error, /read-only/)
   assert.equal((await call('POST', '/api/auth/logout', {})).body.authenticated, false)
   assert.equal((await call('GET', '/api/auth/session')).body.authenticated, false)
+  assert.equal((await call('POST','/api/auth/demo',{})).body.sharedDemo,true)
+  assert.equal((await call('GET','/api/fleet')).body.workspaceId,'shared-demo-v2')
 })

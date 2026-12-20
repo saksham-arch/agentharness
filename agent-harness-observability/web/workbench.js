@@ -49,6 +49,15 @@ export function enhanceWorkbench(root) {
  for(const [selector,name] of Object.entries(adapters))for(const node of root.querySelectorAll(selector))node.classList.add(name)
  const route=parseRoute(),page=root.querySelector('.page')
  landscape(root)
+ const title=root.querySelector('.page-toolbar h1,.page-head h1,.run-head .crumbs')
+ if(S.fleet?.sharedDemo&&title&&!title.parentElement.querySelector('.demo-access')){
+  const access=document.createElement('button')
+  access.className='demo-access uim fill-well stroke-lit'
+  access.textContent='Demo · Open workspace ↗'
+  access.title='Sample data. Leave the read-only demo to sign in or create a private workspace.'
+  access.onclick=()=>document.querySelector('#actor-btn')?.click()
+  title.after(access)
+ }
  if(!page||route.page==='run')return
  page.dataset.workbench=route.page
  const head=page.querySelector(':scope > .page-head,:scope > .page-toolbar')
