@@ -15,7 +15,7 @@ import {fleetSignals} from './signal-charts.js'
 //   · Progress is visible (Zeigarnik): the queue says how much of it has an owner.
 //   · Every panel has the same anatomy: type, title, one-line summary, the action, ownership, evidence.
 //   · Counts say whether they are stored runs (observed) or extrapolated from the sample.
-import { $, $$, esc, enc, fmtMs, fmtN, fmtCost, fmtPct, agoLong, clock, SEV_RANK, LAYERS, layerName, icon, lchip, sevTag, api, get, act, toast, S, inScope, scopeBar, bindScope, scopeLabel, aggregate, weight, gate, can, loadFleet, hooks, approvalEvidence, evidenceHtml, chart, palette, tuff, th, meter, agentAvatar, avatar, pill, mountTuff } from './lib.js'
+import { $, $$, esc, enc, fmtMs, fmtN, fmtCost, fmtPct, agoLong, clock, SEV_RANK, LAYERS, layerName, icon, lchip, sevTag, api, get, act, toast, S, inScope, scopeBar, bindScope, scopeLabel, aggregate, weight, gate, can, loadFleet, hooks, approvalEvidence, evidenceHtml, chart, palette, tuff, th, meter, agentAvatar, pill, mountTuff } from './lib.js'
 import { outcomeBars, layerRadar, agentStrips, hourDots, durationDots, successGauge, agentHeatmap, spendIso, usageByModel, costHex, runsByAgent, shareDonut, lenses, row as lrow } from './tuff-charts.js'
 
 const DAY = 86400e3
@@ -82,7 +82,7 @@ function approvalItem(a, me) {
   const self = a.principal?.id && me?.id === a.principal.id
   const mine = can('approvals.decide') && (needs.includes(me?.role) || me?.role === 'Owner') && !self
   const left = 24 * 3600e3 - (Date.now() - a.requestedAt)
-  return { key: `apr:${a.id}`, type: 'approval', a, args, mine, self, needs, left,
+  return { key: `apr:${a.id}`, type: 'approval', a, args, amount, target, mine, self, needs, left,
     sev: null, rank: 0, owner: null, done: false,
     title: `${a.principal?.name ?? 'An agent'} wants to call ${a.tool}${amount != null ? ` for ${money(amount)}` : ''}${target ? ` on ${target}` : ''}`,
     sub: `${a.matched?.[0]?.reason ?? 'Held by policy'} · ${a.project ?? ''}`, when: a.requestedAt }
@@ -240,17 +240,22 @@ export async function renderOverview() {
   drawPanel(items.find((x) => x.key === st.sel), settings.members, me)
 
   function row(x) {
-    const right = x.type === 'approval' ? `<span class="ib-r ${x.left < 3 * 3600e3 ? 'warn-text' : ''}">${fmtMs(Math.max(0, x.left)).replace(/\s\d+s$/, '')} left</span>`
-      : x.type === 'issue' ? `<span class="ib-r"><span class="ib-spark" title="Stored runs per day, last ${days} days">${spark(x.daily, { cls: SEV_RANK[x.sev] <= 1 ? 'f' : 'm' })}</span><b class="mono">${x.g.runs.length}</b></span>`
-      : `<span class="ib-r small faint">${agoLong(x.when).replace(' ago', '')}</span>`
-    const tag = x.type === 'approval' ? `${sevTag("wait")}` : sevTag(x.sev)
-    const kind = x.type === 'approval' ? (x.self ? 'Your own request · someone else decides' : x.mine ? 'You can decide' : `Needs ${x.needs.join(' or ')}`) : x.type === 'incident' ? `Alert${x.acked ? ' · acknowledged' : ''}` : `${x.tr.label}${x.acked ? ' · acknowledged' : ''}`
-    return `<button class="ib ${x.key === st.sel ? 'on' : ''}" data-sel="${esc(x.key)}" role="option" aria-selected="${x.key === st.sel}">
-      <span class="ib-tag">${tag}</span>
-      <span class="ib-main"><span class="ib-title ellip">${esc(x.title)}</span>
-        <span class="ib-meta">${x.type === 'issue' ? lchip(x.g.layer, x.sev) : x.type === 'incident' && x.i.suspected ? lchip(x.i.suspected.layer, x.sev) : ''}<span class="ib-kind ${x.type === 'issue' ? `trend ${x.tr.id}` : x.type === 'approval' && x.mine ? 'go' : ''}">${esc(kind)}</span><span class="ellip">${esc(x.sub)}</span></span></span>
-      <span class="ib-own ${x.type==='approval'?'empty-owner':''} ${x.owner || x.type === 'approval' ? '' : 'none'}">${x.type === 'approval' ? '' : x.owner ? `${avatar(x.owner, 'xs')}<span class="ellip">${esc(x.owner)}</span>` : 'No owner'}</span>
-      ${right}
+    const approval=x.type==='approval'
+    const heading=approval ? (x.a.tool==='issue_refund'?'Refund':String(x.a.tool).replaceAll('_',' ')) : x.title
+    const owner=approval ? x.a.principal?.name??x.a.project : x.owner??'Unassigned'
+    const status=approval ? (x.self?'Approval by another reviewer':x.mine?'Approval':x.needs.join(' or ')+' approval')
+      : x.acked?'Acknowledged':x.type==='incident'?'Alert':x.tr.label
+    const remaining=approval?Math.ceil(Math.max(0,x.left)/60000):0
+    const time=approval ? (remaining===0?'Overdue':remaining>=60?Math.floor(remaining/60)+'h '+remaining%60+'m left':remaining+'m left')
+      : agoLong(x.when).replace(' ago','')
+    const value=approval ? (x.amount!=null?esc(money(x.amount)):'') : x.type==='issue'
+      ? `<span class="ib-spark" title="Stored runs per day, last ${days} days">${spark(x.daily,{cls:SEV_RANK[x.sev]<=1?'f':'m'})}</span>${x.g.runs.length} run${x.g.runs.length===1?'':'s'}` : ''
+    return `<button class="ib ${x.key===st.sel?'on':''}" data-sel="${esc(x.key)}" role="option" aria-selected="${x.key===st.sel}">
+      <span class="ib-title" title="${esc(x.sub)}">${esc(heading)}${approval&&x.target!=null?` <span class="order-ref">${esc(x.target)}</span>`:''}</span>
+      <span class="ib-value">${value}</span>
+      <span class="ib-meta">${approval?`<span class="approval-state">${esc(status)}</span>`:sevTag(x.sev)}
+        ${!approval?`<span>${esc(status)}</span>`:''}<span>${esc(owner??'')}</span></span>
+      <span class="ib-time ${approval&&remaining<180?'warn-text':''}">${esc(time)}</span>
     </button>`
   }
 }

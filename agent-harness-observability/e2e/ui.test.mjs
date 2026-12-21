@@ -424,6 +424,10 @@ test('inbox adapts to narrow workspaces and shows approval fields', {skip,timeou
  const {page,errors}=await open('#/')
  await page.waitForSelector('.ib')
  await page.waitForSelector('#panel .request-fields')
+ const selected=page.locator('.ib.on')
+ assert.match(await selected.locator('.ib-title').innerText(),/Refund.*LK-/)
+ assert.match(await selected.locator('.ib-value').innerText(),/\$[0-9]+\.[0-9]{2}/)
+ assert.doesNotMatch(await selected.innerText(),/issue_refund|You can decide/)
  await page.evaluate(()=>document.fonts.ready)
  for(const width of [1208,1440,390]){
   await page.setViewportSize({width,height:860})
