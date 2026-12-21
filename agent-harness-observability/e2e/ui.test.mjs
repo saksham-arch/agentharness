@@ -419,3 +419,20 @@ test('Inspect opens a recorded span and preserves the event in debugger links',{
  await page.waitForSelector('.inspect-waterfall')
  assert.deepEqual(errors,[])
 })
+
+test('inbox adapts to narrow workspaces and shows approval fields', {skip,timeout:120000},async()=>{
+ const {page,errors}=await open('#/')
+ await page.waitForSelector('.ib')
+ await page.waitForSelector('#panel .request-fields')
+ await page.evaluate(()=>document.fonts.ready)
+ for(const width of [1208,1440,390]){
+  await page.setViewportSize({width,height:860})
+  await page.locator('.inbox').evaluate(el=>el.scrollIntoView({block:'start'}))
+  if(process.env.AHO_LAYOUT_SHOTS)await page.screenshot({path:process.env.AHO_LAYOUT_SHOTS+'/inbox-'+width+'.png',animations:'disabled'})
+  const overflow=await page.locator('.ib-col,.ib,.share,.sh,.ib-head,#panel,.request-fields').evaluateAll(nodes=>nodes.filter(n=>n.scrollWidth>n.clientWidth+2).map(n=>n.className))
+  assert.deepEqual(overflow,[],width+'px')
+ }
+ await page.locator('#panel details.request-json summary').click()
+ assert.ok(await page.locator('#panel .request-json pre').isVisible())
+ assert.deepEqual(errors,[])
+})

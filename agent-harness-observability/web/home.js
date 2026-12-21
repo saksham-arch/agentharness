@@ -188,7 +188,7 @@ export async function renderOverview() {
         <div class="ib-head">
           ${tuff('Segmented', { label: 'Inbox view', size: 'sm', value: view[0], options: VIEWS.map(([k, l, f]) => ({ value: k, label: th(`<span class="seg-l" data-view="${k}">${esc(l)}<span class="n" data-view-count="${k}">${items.filter(f).length}</span></span>`) })), onValueChange: (v) => { st.view = v; renderOverview() } })}
         </div>
-        ${share.length ? `<div class="share" aria-label="Where faults start, by layer">${share.map((l) => `<button class="sh ${st.layer === l.id ? 'on' : ''} ${l.hot ? 'hot' : ''} ${st.layer && st.layer !== l.id ? 'dim' : ''}" style="flex:${l.n} 1 0" data-layer="${l.id}" title="${l.id} ${esc(l.name)} · ${l.n} stored runs start here"><span class="sh-l">${l.n / Math.max(1, faults.length) < 0.12 ? l.id : `${l.id} ${esc(SHORT[l.id])}`}</span><span class="sh-n mono">${l.n}</span></button>`).join('')}</div>
+        ${share.length ? `<div class="share" aria-label="Where faults start, by layer">${share.map((l) => `<button class="sh ${st.layer === l.id ? 'on' : ''} ${l.hot ? 'hot' : ''} ${st.layer && st.layer !== l.id ? 'dim' : ''}" style="--weight:${l.n}" data-layer="${l.id}" title="${l.id} ${esc(l.name)} · ${l.n} stored runs start here"><span class="sh-l">${l.id} ${esc(SHORT[l.id])}</span><span class="sh-n mono">${l.n}</span></button>`).join('')}</div>
           <div class="share-cap small faint"><span>${st.layer ? `Filtered to ${esc(st.layer)} ${esc(layerName(st.layer))} · <a href="#" id="layer-clear">show all layers</a>` : `${faults.length} runs · ${share.length} layers`}</span><span class="spacer"></span><span class="ib-progress" title="Open items with someone on them. Approvals always have an approver">${owned} / ${open.length} assigned${meter(owned, Math.max(1, open.length), { tone: owned === open.length ? 'positive' : 'brand', label: 'Items with an owner', valueText: `${owned} of ${open.length} assigned`, size: 'sm' })}</span></div>` : ''}
         <div class="ib-list" role="listbox" aria-label="Inbox">${queue.map(row).join('') || `<div class="empty small">${view[0] === 'mine' ? 'Nothing needs you right now' : view[0] === 'done' ? 'Nothing resolved or snoozed yet' : 'Nothing open in this scope'}</div>`}</div>
         <div class="keys small faint"><kbd>j</kbd> <kbd>k</kbd> move <kbd>↵</kbd> open next step <kbd>t</kbd> take it <kbd>e</kbd> acknowledge <kbd>s</kbd> snooze <kbd>r</kbd> resolve${enforced ? `<span class="spacer"></span><a href="#/policies/activity">${enforced} stored runs had calls held or blocked by policy as intended</a>` : ''}</div>
@@ -249,7 +249,7 @@ export async function renderOverview() {
       <span class="ib-tag">${tag}</span>
       <span class="ib-main"><span class="ib-title ellip">${esc(x.title)}</span>
         <span class="ib-meta">${x.type === 'issue' ? lchip(x.g.layer, x.sev) : x.type === 'incident' && x.i.suspected ? lchip(x.i.suspected.layer, x.sev) : ''}<span class="ib-kind ${x.type === 'issue' ? `trend ${x.tr.id}` : x.type === 'approval' && x.mine ? 'go' : ''}">${esc(kind)}</span><span class="ellip">${esc(x.sub)}</span></span></span>
-      <span class="ib-own ${x.owner || x.type === 'approval' ? '' : 'none'}">${x.type === 'approval' ? '' : x.owner ? `${avatar(x.owner, 'xs')}<span class="ellip">${esc(x.owner)}</span>` : 'No owner'}</span>
+      <span class="ib-own ${x.type==='approval'?'empty-owner':''} ${x.owner || x.type === 'approval' ? '' : 'none'}">${x.type === 'approval' ? '' : x.owner ? `${avatar(x.owner, 'xs')}<span class="ellip">${esc(x.owner)}</span>` : 'No owner'}</span>
       ${right}
     </button>`
   }
@@ -268,21 +268,23 @@ function drawPanel(x, members, me) {
     const a = x.a
     const fields = Object.entries(x.args)
     el.innerHTML = `
-      <div class="p-top">${sevTag("wait")}<span class="small faint">The agent is paused until someone decides · ${fmtMs(Math.max(0, x.left))} left</span></div>
+      <div class="p-top">${sevTag("wait")}<span class="small faint">Paused · ${fmtMs(Math.max(0, x.left))} left</span></div>
       <h2>${esc(x.title)}</h2>
       <p class="p-sum">${esc(a.matched?.filter((m) => m.effect === 'require_approval').map((m) => m.reason).join('; ') || 'Held by a policy rule')} · decided by ${esc(x.needs.join(' or '))}</p>
       <div class="p-act">
-        ${fields.length ? tuff('JsonViewer', { data: x.args, title: `${a.tool} arguments`, defaultDepth: 2, className: 'max-w-none' }, { block: true }) : ''}
+        ${fields.length ? `<dl class="ap-args request-fields">${fields.map(([key,value])=>`<dt>${esc(key.replaceAll('_',' ').replace(/\b(id|usd)\b/gi,word=>word.toUpperCase()))}</dt><dd>${esc(key.endsWith('_usd')&&Number.isFinite(value)?value.toLocaleString('en-US',{style:'currency',currency:'USD'}):typeof value==='string'?value:JSON.stringify(value))}</dd>`).join('')}</dl>
+        <details class="request-json"><summary>Request JSON</summary><pre>${esc(JSON.stringify(x.args,null,2))}</pre></details>` : ''}
         <div class="p-sub" style="margin:4px 0 0">What the agent saw</div><div class="ev-slot" id="p-ev"><span class="small faint">Loading the run's evidence…</span></div>
         <label class="p-sub" for="p-reason" style="margin:4px 0 0">Decision reason · optional, recorded in the audit log</label>
-        <input class="field" id="p-reason" placeholder="For example: order checked against the carrier record"${x.mine ? '' : ' disabled'}>
+        <input class="field" id="p-reason" placeholder="e.g. Checked the carrier record"${x.mine ? '' : ' disabled'}>
         <div class="p-btns"><button class="btn danger-solid" data-do="deny"${x.mine ? '' : ' disabled'}>Deny</button><button class="btn primary" data-do="approve"${x.mine ? '' : ` disabled title="${esc(x.self ? 'You cannot decide a request made on your own behalf' : `Needs ${x.needs.join(' or ')}. You are acting as ${me?.name} (${me?.role})`)}"`}>Approve</button></div>
         ${x.self ? '<div class="small warn-text">Separation of duties: this request was made on your behalf, so someone else has to decide it</div>' : !x.mine ? `<div class="small faint">Only ${esc(x.needs.join(' or '))} can decide this. Switch who you act as from the sidebar to try it</div>` : ''}
       </div>
       <dl class="p-facts"><div><dt>Acting for</dt><dd>${esc(a.principal?.name ?? 'Unknown')}<span class="faint"> · ${esc(a.principal?.role ?? '')}</span></dd></div><div><dt>Agent</dt><dd>${esc(a.project ?? '')}</dd></div>
         <div><dt>Requested</dt><dd>${agoLong(a.requestedAt)}</dd></div><div><dt>Rule</dt><dd class="mono">${esc(a.matched?.[0]?.id ?? '')}</dd></div></dl>
       <div class="p-ev"><div class="p-sub">Run</div><a class="is-run" href="#/run/${enc(a.threadId)}/trajectory"><span class="o running"></span><span class="ellip">${esc(a.runTitle ?? a.threadId)}</span><span class="faint small">trajectory</span></a></div>`
-    approvalEvidence(a).then((ev) => { const slot = $('#p-ev'); if (slot) slot.innerHTML = evidenceHtml(ev) })
+    const slot = $('#p-ev',el)
+    approvalEvidence(a).then(ev=>{if(slot?.isConnected)slot.innerHTML=evidenceHtml(ev)})
     $$('[data-do="approve"], [data-do="deny"]', el).forEach((b) => b.onclick = () => act(() => api('POST', `/api/approvals/${enc(a.id)}/decide`, { decision: b.dataset.do, reason: $('#p-reason').value }), b.dataset.do === 'approve' ? 'Approved. The agent continues' : 'Denied. The agent is told why').then(refresh))
     return
   }
