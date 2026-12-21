@@ -169,7 +169,15 @@ export function recordedInspection(thread,events,query={}) {
     if(search)rows=rows.filter(row=>`${row.name} ${row.model} ${row.provider} ${row.endpoint} ${row.method} ${row.kind} ${row.status}`.toLowerCase().includes(search))
     if(query.sort==='duration'||query.sort==='cost'){const field=query.sort==='duration'?'durationMs':'costUsd';rows=[...rows].sort((a,b)=>(b[field]??-1)-(a[field]??-1)||a.seq-b.seq)}
   }
+  // Summarize the complete filtered set before slicing the requested page.
   const total=rows.length
+  let matched
+  if(view==='network'){
+    const times=rows.map(r=>r.durationMs).filter(Number.isFinite).sort((a,b)=>a-b)
+    const percentile=p=>times[Math.ceil(times.length*p)-1]??null
+    matched={errors:rows.filter(r=>r.status==='error').length,open:rows.filter(r=>r.status==='open').length,
+      unknownTiming:total-times.length,p50:percentile(.5),p95:percentile(.95)}
+  }
   rows=rows.slice(offset,offset+limit).map(row=>{
     if(view!=='performance')return row
     const overlapIds=[]
@@ -177,7 +185,7 @@ export function recordedInspection(thread,events,query={}) {
     return {...row,overlapCount:row.overlapCount??0,overlapIds}
   })
   return {
-    threadId:thread.id,view,offset,limit,total,totalRecorded,hasMore:offset+rows.length<total,rows,
+    threadId:thread.id,view,offset,limit,total,totalRecorded,matched,hasMore:offset+rows.length<total,rows,
     summary:view==='context'?data.context.summary:data.summary,
     coverage:{recordedOnly:true,rawEventsPath:`/api/threads/${encodeURIComponent(thread.id)}/events?seqs=`,httpEndpointsRecorded:data.spans.some(span=>span.endpoint!=null),requestContextCaptured:events.some(event=>event.kind==='llm.request'),exactCriticalPathAvailable:false,notes:view==='context'?['Repeated content means exact matches in recorded components, including reuse across requests.','Missing request messages or truncation flags remain unknown.']:['Calls and durations come from recorded events. HTTP headers and transport phases are unavailable unless present in the raw event.','Overlaps include nested work. Uncovered time is uninstrumented, not proven idle.','Cost estimates are not billing totals; absent cost and token fields stay unknown.']},
   }

@@ -40,25 +40,39 @@ function coverage(data) {
 function page(data) {
   return `<div class="toolbar"><button class="btn" data-inspect-page="prev" ${data.offset===0?'disabled':''}>Previous</button><span class="mono small">${data.total?data.offset+1:0}–${Math.min(data.offset+data.rows.length,data.total)} / ${fmtN(data.total)}</span><button class="btn" data-inspect-page="next" ${!data.hasMore?'disabled':''}>Next</button>${data.totalRecorded!=null&&data.totalRecorded!==data.total?`<span class="small faint">${fmtN(data.totalRecorded)} recorded</span>`:''}</div>`
 }
-function timingColumn(rows) {
-  const timed=rows.filter(r=>Number.isFinite(r.start)&&Number.isFinite(r.durationMs)&&r.durationMs>=0)
-  if(!timed.length)return {head:'',cell:()=>''}
-  const start=Math.min(...timed.map(r=>r.start))
-  const elapsed=Math.max(1,...timed.map(r=>r.start-start+r.durationMs))
+// Keep the comparison scale local to the rows being shown.
+function callPlot(rows,mode){
+  const timed=rows.filter(r=>Number.isFinite(r.start)&&Number.isFinite(r.durationMs))
+  const start=timed.length?Math.min(...timed.map(r=>r.start)):0
+  const scales=[
+    ['elapsed','Timeline',r=>Number.isFinite(r.start)?r.durationMs:null,fmtMs],
+    ['duration','Duration',r=>r.durationMs,fmtMs],
+    ['tokens','Tokens',r=>r.tokensIn==null&&r.tokensOut==null?null:(r.tokensIn??0)+(r.tokensOut??0),fmtN],
+    ['cost','Cost',r=>r.costUsd,fmtCost],
+    ['cache','Cache reads',r=>r.cacheRead,fmtN]
+  ].filter(([, ,get])=>rows.some(r=>Number.isFinite(get(r))))
+  if(!scales.length)return {head:'',cell:()=>''}
+  const [key,,get,format]=scales.find(([k])=>k===mode)??scales[0]
+  const offset=r=>key==='elapsed'?r.start-start:0
+  const peak=Math.max(0,...rows.filter(r=>Number.isFinite(get(r))).map(r=>offset(r)+get(r)))
+  const pct=v=>peak?100*v/peak:0
   return {
-    head:`<th class="call-axis"><span>0</span><span>${fmtMs(elapsed)}</span></th>`,
+    head:`<th class="call-axis"><select id="call-scale" aria-label="Compare visible calls by">${scales.map(([k,label])=>`<option value="${k}" ${k===key?'selected':''}>${label}</option>`).join('')}</select><span title="Maximum on this page">${format(peak)}</span></th>`,
     cell:r=>{
-      if(!timed.includes(r))return '<td>–</td>'
-      const offset=r.start-start
-      const label=`Event ${r.seq} · +${fmtMs(offset)} · ${fmtMs(r.durationMs)}`
-      return `<td class="call-axis"><button class="call-track" data-inspect-event="${r.seq}" title="${esc(label)}" aria-label="${esc(label)}"><i class="${['error','failed'].includes(r.status)?'failed':r.kind==='model'?'model':''}" style="left:${Math.min(99,100*offset/elapsed)}%;width:${100*r.durationMs/elapsed}%"></i></button></td>`
+      const value=get(r)
+      if(!Number.isFinite(value))return '<td class="call-axis">–</td>'
+      const label=`#${r.seq} · ${key==='elapsed'?'+'+fmtMs(offset(r))+' · ':''}${format(value)}${key==='cost'&&r.costEstimated?' est.':''}`
+      return `<td class="call-axis"><button class="call-track" data-inspect-event="${r.seq}" title="${esc(label)}" aria-label="${esc(label)}"><i class="${['error','failed'].includes(r.status)?'failed':r.kind==='model'?'model':''}" style="left:${Math.min(99,pct(offset(r)))}%;width:${pct(value)}%;min-width:${value>0?2:0}px"></i></button></td>`
     }
   }
 }
-export function networkMarkup(data) {
-  const rows=data.rows??[],axis=timingColumn(rows)
-  const counts=[fmtN(data.total)+' calls',data.summary?.errors&&fmtN(data.summary.errors)+' errors',
-    data.summary?.open&&fmtN(data.summary.open)+' unanswered',data.summary?.unknownTiming&&fmtN(data.summary.unknownTiming)+' untimed'].filter(Boolean)
+export function networkMarkup(data,view={}) {
+  const rows=data.rows??[],axis=callPlot(rows,view.scale)
+  const matched=data.matched??data.summary??{}
+  const counts=[fmtN(data.total)+(data.total!==data.totalRecorded?' of '+fmtN(data.totalRecorded):'')+' calls',
+    matched.errors&&fmtN(matched.errors)+' errors',matched.open&&fmtN(matched.open)+' unanswered',
+    matched.unknownTiming&&fmtN(matched.unknownTiming)+' untimed',
+    matched.p50!=null&&'P50 '+fmtMs(matched.p50),matched.p95!=null&&'P95 '+fmtMs(matched.p95)].filter(Boolean)
   const latency=rows.length>1?analyticsChart([...rows].sort((a,b)=>a.seq-b.seq).map(r=>({seq:r.seq,label:r.name??r.kind,value:r.durationMs,error:r.status==='error'})),{title:'Call latency',unit:'duration',format:fmtMs,note:'Current page'}):''
   return `<div class="call-counts small">${counts.join(' · ')}</div>${rows.length?`<div class="table-scroll"><table class="t inspect-table"><thead><tr><th>Call</th><th>Status</th>${axis.head}<th class="r">Duration</th><th class="r">Tokens in / out</th><th class="r">Cost</th><th>Event</th></tr></thead>
     <tbody>${rows.map(row=>`<tr data-inspect-seq="${row.seq}" data-inspect-end="${row.endSeq??row.seq}">
@@ -122,10 +136,18 @@ export async function renderInspection(el,run,{onSelect}={}) {
   if(!panes.some(([key])=>key===state.pane))state.pane='network'
   const pane=state.pane,view=state[pane]??={},isContext=pane==='context'
   const sortOptions=[['order','Order'],['duration','Duration'],['cost','Cost']]
-  el.innerHTML=`<section class="inspection uim fill-panel stroke-lit"><div class="toolbar"><div class="seg cult-segmented" data-segment="inspect-pane" role="group" aria-label="Inspection view">${panes.map(([key,label])=>`<button data-inspect-pane="${key}" class="${pane===key?'on':''}" aria-pressed="${pane===key}">${label}</button>`).join('')}</div><span class="spacer"></span><button class="btn" id="inspect-link">Copy link</button><button class="btn" id="inspect-export" disabled>Export page</button><button class="btn" id="inspect-refresh">Refresh</button></div><div class="toolbar"><label class="search cult-search">${icon('search')}<input class="cult-input" id="inspect-query" aria-label="Search ${pane}" placeholder="Search" value="${esc(view.q??'')}" autocomplete="off"><button type="button" id="inspect-clear" aria-label="Clear search" ${!view.q?'hidden':''}>${icon('x')}</button></label>${!isContext?`<select class="field compact" id="inspect-kind" aria-label="Call kind">${[['all','All calls'],['model','Model'],['tool','Tool'],['mcp','MCP'],['http','HTTP']].map(([value,label])=>`<option value="${value}" ${(view.kind??'all')===value?'selected':''}>${label}</option>`).join('')}</select><select class="field compact" id="inspect-status" aria-label="Call status">${[['all','Any status'],['error','Errors'],['open','No response'],['ok','OK']].map(([value,label])=>`<option value="${value}" ${(view.status??'all')===value?'selected':''}>${label}</option>`).join('')}</select><select class="field compact" id="inspect-sort" aria-label="Sort calls">${sortOptions.map(([value,label])=>`<option value="${value}" ${(view.sort??'order')===value?'selected':''}>${label}</option>`).join('')}</select>`:`<label class="small"><input type="checkbox" id="inspect-duplicates" ${view.duplicates?'checked':''}> Repeated only</label>`}<select class="field compact" aria-label="Investigate" id="inspect-preset"><option value="">Investigate…</option><option value="errors">Failed calls</option><option value="slow">Slowest calls</option><option value="cost">Highest cost</option><option value="duplicates">Repeated context</option></select></div><section id="inspect-payload" hidden></section><div id="inspect-body" aria-live="polite"></div></section>`
+  el.innerHTML=`<section class="inspection uim fill-panel stroke-lit"><div class="toolbar"><div class="seg cult-segmented" data-segment="inspect-pane" role="group" aria-label="Inspection view">${panes.map(([key,label])=>`<button data-inspect-pane="${key}" class="${pane===key?'on':''}" aria-pressed="${pane===key}">${label}</button>`).join('')}</div><span class="spacer"></span><button class="btn" id="inspect-focus" aria-pressed="${!!state.focus}">${state.focus?'Show header':'Focus'}</button><button class="btn" id="inspect-link">Copy link</button><button class="btn" id="inspect-export" disabled>Export page</button><button class="btn" id="inspect-refresh">Refresh</button></div><div class="toolbar"><label class="search cult-search">${icon('search')}<input class="cult-input" id="inspect-query" aria-label="Search ${pane}" placeholder="Search" value="${esc(view.q??'')}" autocomplete="off"><button type="button" id="inspect-clear" aria-label="Clear search" ${!view.q?'hidden':''}>${icon('x')}</button></label>${!isContext?`<select class="field compact" id="inspect-kind" aria-label="Call kind">${[['all','All calls'],['model','Model'],['tool','Tool'],['mcp','MCP'],['http','HTTP']].map(([value,label])=>`<option value="${value}" ${(view.kind??'all')===value?'selected':''}>${label}</option>`).join('')}</select><select class="field compact" id="inspect-status" aria-label="Call status">${[['all','Any status'],['error','Errors'],['open','No response'],['ok','OK']].map(([value,label])=>`<option value="${value}" ${(view.status??'all')===value?'selected':''}>${label}</option>`).join('')}</select><select class="field compact" id="inspect-sort" aria-label="Sort calls">${sortOptions.map(([value,label])=>`<option value="${value}" ${(view.sort??'order')===value?'selected':''}>${label}</option>`).join('')}</select>`:`<label class="small"><input type="checkbox" id="inspect-duplicates" ${view.duplicates?'checked':''}> Repeated only</label>`}<select class="field compact" aria-label="Investigate" id="inspect-preset"><option value="">Investigate…</option><option value="errors">Failed calls</option><option value="slow">Slowest calls</option><option value="cost">Highest cost</option><option value="duplicates">Repeated context</option></select></div><section id="inspect-payload" hidden></section><div id="inspect-body" aria-live="polite"></div></section>`
   const body=$('#inspect-body',el)
+  const focus=$('#inspect-focus',el)
+  el.classList.toggle('focus-calls',!!state.focus)
+  focus.onclick=()=>{
+    state.focus=!state.focus
+    el.classList.toggle('focus-calls',state.focus)
+    focus.setAttribute('aria-pressed',String(state.focus))
+    focus.textContent=state.focus?'Show header':'Focus'
+  }
   const selected=()=>$$('[data-inspect-seq]',el).forEach(row=>row.classList.toggle('sel',run.sel!=null&&(Number(row.dataset.inspectSeq)===run.sel||Number(row.dataset.inspectEnd)===run.sel)))
-  const draw=data=>{lastData=data;$('#inspect-export',el).disabled=false;body.innerHTML=pane==='network'?networkMarkup(data):pane==='performance'?profileMarkup(data,view):contextMarkup(data);bindSegmentedControls(body);bindAnalytics(body);selected()}
+  const draw=data=>{lastData=data;$('#inspect-export',el).disabled=false;body.innerHTML=pane==='network'?networkMarkup(data,view):pane==='performance'?profileMarkup(data,view):contextMarkup(data);bindSegmentedControls(body);bindAnalytics(body);selected()}
   const syncLink=()=>{
     const query=new URLSearchParams(location.hash.split('?')[1]??'');query.set('iv',pane)
     for(const key of ['q','kind','status','sort','scale','offset','duplicates']){const value=view[key];if(value!=null&&value!==''&&value!==false)query.set('i_'+key,value===true?'1':String(value));else query.delete('i_'+key)}
@@ -145,7 +167,7 @@ export async function renderInspection(el,run,{onSelect}={}) {
   }
   const choose=e=>{if(e.detail?.threadId===run.id)selected()}
   addEventListener('aho:select-event',choose)
-  release=()=>{alive=false;clearTimeout(timer);removeEventListener('aho:select-event',choose)}
+  release=()=>{el.classList.remove('focus-calls');alive=false;clearTimeout(timer);removeEventListener('aho:select-event',choose)}
   $$('[data-inspect-pane]',el).forEach(button=>button.onclick=()=>{run.inspectionLink=location.hash;state.pane=button.dataset.inspectPane;renderInspection(el,run,{onSelect})})
   $('#inspect-preset',el).onchange=e=>{
     const target=e.target.value, next=target==='duplicates'?'context':target==='errors'?'network':'performance'
@@ -181,6 +203,13 @@ export async function renderInspection(el,run,{onSelect}={}) {
   $('#inspect-clear',el).onclick=()=>{const input=$('#inspect-query',el);input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));input.focus()}
   for(const key of ['kind','status','sort']){const control=$(`#inspect-${key}`,el);if(control)control.onchange=e=>{view[key]=e.target.value;view.offset=0;load()}}
   const repeated=$('#inspect-duplicates',el);if(repeated)repeated.onchange=()=>{view.duplicates=repeated.checked;view.offset=0;load()}
+  body.onchange=e=>{
+    if(e.target.id!=='call-scale'||!lastData)return
+    view.scale=e.target.value
+    syncLink()
+    draw(lastData)
+    $('#call-scale',body)?.focus({preventScroll:true})
+  }
   body.onclick=e=>{
     const target=e.target.closest('[data-inspect-event]');if(target){inspectPayload(Number(target.dataset.inspectEvent),true);return}
     const next=e.target.closest('[data-inspect-page]');if(next){view.offset=Math.max(0,(view.offset??0)+(next.dataset.inspectPage==='next'?100:-100));load();return}

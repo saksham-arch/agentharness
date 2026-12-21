@@ -156,3 +156,35 @@
 }
 :root[data-theme=dark] #frame {--err:#ff9286}
 :root[data-theme=dark] #frame .home .si.bad :is(.si-v,.si-s){color:#ff9286}
+
+/* Keep the run's identity, numbers and context meter on shared lines. */
+:root[data-density=compact] #frame{--card-gap:10px;--card-pad:12px;--gutter:clamp(12px,1.35vw,22px)}
+[data-density=compact] #center .run-head .crumbs-row{padding-top:6px}
+[data-density=compact] #center .run-head>.top{padding-block:6px}
+[data-density=compact] #center .run-id{display:flex;align-items:center;flex-wrap:wrap;gap:5px 16px}
+[data-density=compact] #center .run-id>:is(.run-meta,.run-facts,.run-ctx,.run-title){margin:0!important;min-width:0;max-width:100%}
+[data-density=compact] #center .run-head>.sub{padding-bottom:4px}
+[data-density=compact] #center .run-head .tabs-line{min-height:34px;padding:2px}
+[data-density=compact] #center .run-head .tabs-line>a{padding:5px 10px;min-height:29px}
+[data-density=compact] #center>.page[data-workbench] > :is(.page-toolbar,.page-head){padding-block:9px;gap:7px 12px;min-height:52px}
+[data-density=compact] #center .page.home .si{padding:8px 12px}
+[data-density=compact] #center .inspection{padding:12px}
+[data-density=compact] #center .inspection>.toolbar{margin:0 0 7px}
+[data-density=compact] #center .inspection .inspect-table :is(th,td){padding-block:3px}
+[data-density=compact] #center .inspect-table .btn.ghost{background:none;border:0;box-shadow:none;min-height:26px;height:auto;padding:3px 5px;color:var(--text-2)}
+#center .inspect-table .btn.ghost:hover{color:var(--text-1);text-decoration:underline}
+#center:has(#view.focus-calls) .run-head>:is(.crumbs-row,.top){display:none}
+#center .call-axis #call-scale{font:inherit;color:var(--text-1);border:0;background:var(--surface);border-radius:4px;padding:4px;cursor:pointer;max-width:100%}
+#center .call-axis #call-scale+span{line-height:24px}
+@media(max-width:750px){
+ #center .call-axis #call-scale+span{display:none}
+ #center .inspection>.toolbar:first-child .seg{width:100%;display:flex}
+ #center .inspection>.toolbar:first-child :is(button,.btn){flex:1;padding-inline:5px}
+ #center .inspection>.toolbar:first-child .spacer{display:none}
+}
+@media(min-width:900px){
+ [data-density=compact] #center .inspection .inspect-table td{height:34px}
+ [data-density=compact] #center .inspection .inspect-table th{height:32px}
+ [data-density=compact] #center .instruments .ledger table.t td{height:36px;padding-block:4px}
+ [data-density=compact] #center table.t.runs-table td{height:42px;padding-block:5px}
+}
